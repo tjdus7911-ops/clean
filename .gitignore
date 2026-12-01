@@ -1,0 +1,14 @@
+# Godot
+game/.godot/
+game/export_presets.cfg.bak
+*.import.tmp
+# builds / large artefacts (delivered separately)
+build/
+*.zip
+*.exe
+*.pck
+# test run outputs (screenshots are kept in docs/qa_screens when curated)
+tests/screens/
+# blender backups
+*.blend1
+__pycache__/

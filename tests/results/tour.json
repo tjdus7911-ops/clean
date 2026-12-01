@@ -1,0 +1,21 @@
+{
+  "checks": [],
+  "log": [
+    "[  17.6] screenshot t01_corridor",
+    "[  20.3] screenshot t02_entrance",
+    "[  22.6] screenshot t03_living_wall",
+    "[  25.0] screenshot t04_living_veranda",
+    "[  27.2] screenshot t05_master_wardrobe",
+    "[  29.3] screenshot t06_master_bed",
+    "[  31.3] screenshot t07_kitchen",
+    "[  33.4] screenshot t08_bath",
+    "[  35.7] screenshot t09_small_room",
+    "[  39.4] screenshot t10_uv_floor_trace",
+    "[  41.6] screenshot t11_dark_chestlight",
+    "[  41.6] RESULT 0 / 0 checks passed"
+  ],
+  "passed": 0,
+  "scenario": "tour",
+  "seconds": 41.621,
+  "total": 0
+}

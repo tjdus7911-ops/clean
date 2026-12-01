@@ -1,0 +1,53 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+config/name="TRACES : 흔적"
+run/main_scene="res://scenes/main_menu.tscn"
+config/features=PackedStringArray("4.3", "Forward Plus")
+
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=0
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+anti_aliasing/quality/msaa_3d=1
+anti_aliasing/quality/screen_space_aa=1
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/positional_shadow/atlas_size=4096
+textures/vram_compression/import_etc2_astc=false
+environment/defaults/default_clear_color=Color(0,0,0,1)
+
+[physics]
+common/physics_ticks_per_second=60
+
+[autoload]
+
+Fade="*res://scripts/autoload/fade.gd"
+Settings="*res://scripts/autoload/settings.gd"
+Game="*res://scripts/autoload/game.gd"
+Audio="*res://scripts/autoload/audio_manager.gd"
+Quests="*res://scripts/autoload/quest_manager.gd"
+Evidence="*res://scripts/autoload/evidence_manager.gd"
+Anomaly="*res://scripts/autoload/anomaly_manager.gd"
+Diagnosis="*res://scripts/autoload/diagnosis_manager.gd"
+Containment="*res://scripts/autoload/containment_manager.gd"
+Horror="*res://scripts/autoload/horror_event_manager.gd"
+Dialogue="*res://scripts/autoload/dialogue_manager.gd"
+SaveManager="*res://scripts/autoload/save_manager.gd"
+Achievements="*res://scripts/autoload/achievement_manager.gd"
+
+[shader_globals]
+uv_light_pos={"type":"vec3","value":Vector3(0, -100, 0)}
+uv_light_dir={"type":"vec3","value":Vector3(0, 0, -1)}
+uv_light_on={"type":"float","value":0.0}
+
+[internationalization]
+locale/translations=PackedStringArray("res://data/translations/strings.ko.translation", "res://data/translations/strings.en.translation", "res://data/translations/strings.ja.translation")
+locale/fallback="ko"
+
+[gui]
+theme/custom_font="res://assets/fonts/NotoSansCJK-Regular.ttc"

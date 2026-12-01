@@ -1,0 +1,146 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "fast-forward state ok",
+      "ok": true
+    },
+    {
+      "detail": "wall=1.00",
+      "name": "blocking test evidence (cloth stops regrowth)",
+      "ok": true
+    },
+    {
+      "detail": "{ \"progress\": 3, \"done\": true }",
+      "name": "C1-11 candidates examined",
+      "ok": true
+    },
+    {
+      "detail": "DX_ERR_EVIDENCE",
+      "name": "judgement rejects single evidence",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "C1-12 judgement filed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cloth removed from the mirror",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "C1-13 treated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "C1-13P power",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "C1-14 sealed",
+      "ok": true
+    },
+    {
+      "detail": "{ \"wall\": 0.08800194640949, \"master\": 0.09679440846479, \"ward\": 0.38633964979576 }",
+      "name": "C1-15 residual pass",
+      "ok": true
+    },
+    {
+      "detail": "1.00",
+      "name": "C1-16 final cleaning",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "C1-17 after photos",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "name": "report can be submitted",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "C1-18 report",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ACH_CH1",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "name": "validation (floating/camera)",
+      "ok": true
+    }
+  ],
+  "log": [
+    "[   0.4] == CHAPTER 1",
+    "[  12.1] PASS fast-forward state ok",
+    "[  17.0]   old_mirror inspected={ \"temp\": true, \"analyzer\": true }",
+    "[  21.8]   cassette inspected={ \"temp\": true, \"analyzer\": true }",
+    "[  26.7]   doll inspected={ \"temp\": true, \"analyzer\": true }",
+    "[  27.4]   interact focus='[E] 오래된 거울 집기' hit=Item_old_mirror/apt304 at (-2.949449, 1.249874, -7.100179) (player (-2.950021, 0.000065, -5.9))",
+    "[  29.8] mirror on floor at (-2.895156, -0.004172, -5.811419) up=(-0.000945, 0.999999, -0.000957)",
+    "[  31.7]   interact focus='[E] 반사면 차단 천 집기' hit=Item_cover_cloth/apt304 at (0.599737, 0.36761, -2.476359) (player (0.6, 0.000081, -3.250005))",
+    "[  32.0] holding cloth: true",
+    "[  32.1]   interact focus='[E] 오래된 거울에 차단 천 씌우기' hit=Item_old_mirror/apt304 at (-2.880103, 0.387785, -5.722914) (player (-2.895156, 0.000065, -4.911419))",
+    "[  32.4] mirror covered=true",
+    "[  59.6] PASS blocking test evidence (cloth stops regrowth)  wall=1.00",
+    "[  59.6] inspected: mirror={ \"temp\": true, \"analyzer\": true, \"look\": true } cassette={ \"temp\": true, \"analyzer\": true } doll={ \"temp\": true, \"analyzer\": true }",
+    "[  59.6] PASS C1-11 candidates examined  { \"progress\": 3, \"done\": true }",
+    "[  59.6] evidence: obs_behind/observation, regrowth_wall/regrowth, temp_item_mirror/temperature, ana_item_mirror/analyzer, temp_item_cassette/temperature, ana_item_cassette/analyzer, temp_item_doll/temperature, ana_item_doll/analyzer, block_mirror/block_test",
+    "[  60.4] PASS judgement rejects single evidence  DX_ERR_EVIDENCE",
+    "[  61.1] PASS C1-12 judgement filed",
+    "[  61.3]   interact focus='[E] 오래된 거울의 천 걷기' hit=Item_old_mirror/apt304 at (-2.887349, 0.398763, -5.722867) (player (-2.895156, 0.000065, -4.911419))",
+    "[  61.6] PASS cloth removed from the mirror",
+    "[  63.4] PASS C1-13 treated",
+    "[  70.9]   interact focus='[E] 두꺼비집 — 차단기 올리기' hit=IP_breaker/apt304 at (1.78, 1.783023, -0.541928) (player (1.280882, 0.000065, -0.55))",
+    "[  72.2] PASS C1-13P power",
+    "[  72.4]   interact focus='[E] 봉인 용기 뚜껑 열기' hit=LidGrab/Lid at (-0.007999, 0.27, -2.578476) (player (-0, 0.000081, -3.5))",
+    "[  73.7]   lid_open=true",
+    "[  73.8]   interact focus='[E] 오래된 거울 집기' hit=Item_old_mirror/apt304 at (-2.896191, 0.403351, -5.891807) (player (-2.895156, 0.000511, -6.610314))",
+    "[  74.4]   holding: Item_old_mirror",
+    "[  74.6]   interact focus='[E] 오래된 거울 넣기' hit=@StaticBody3D@221/apt304 at (-0.000427, 0.2, -2.60067) (player (-0, 0.000081, -3.5))",
+    "[  75.5]   in box: old_mirror",
+    "[  75.6]   interact focus='[E] 뚜껑 닫기' hit=LidGrab/Lid at (-0.000189, 0.384964, -2.330439) (player (-0, 0.000081, -3.5))",
+    "[  76.9]   lid_open=false",
+    "[  76.9]   interact focus='[E] 잠금장치 잠그기' hit=@StaticBody3D@224/@StaticBody3D@221 at (0.134936, 0.25, -2.765281) (player (-0, 0.000081, -3.5))",
+    "[  77.5]   interact focus='[E] 잠금장치 잠그기' hit=@StaticBody3D@226/@StaticBody3D@221 at (-0.135376, 0.25, -2.769607) (player (-0, 0.000081, -3.5))",
+    "[  78.2]   interact focus='[E] 봉인 라벨 작성' hit=@StaticBody3D@230/@StaticBody3D@221 at (-0.000324, 0.13, -2.74871) (player (-0, 0.000081, -3.5))",
+    "[  79.4] box sealed=true item=old_mirror latches=[true, true] label=true",
+    "[  83.4] PASS C1-14 sealed",
+    "[  91.5] residual readings: { \"wall\": 0.08800194640949, \"master\": 0.09679440846479, \"ward\": 0.38633964979576 }",
+    "[  91.5] PASS C1-15 residual pass  { \"wall\": 0.08800194640949, \"master\": 0.09679440846479, \"ward\": 0.38633964979576 }",
+    "[ 121.7] rinsed mop -> dirt 0.00",
+    "[ 143.2] BEHIND_1 cleaned 0.703",
+    "[ 159.5] BEHIND_1 cleaned 0.925",
+    "[ 175.9] BEHIND_1 cleaned 0.962",
+    "[ 192.2] BEHIND_2 cleaned 0.510",
+    "[ 208.6] BEHIND_2 cleaned 0.857",
+    "[ 224.9] BEHIND_2 cleaned 0.924",
+    "[ 241.3] BEHIND_2 cleaned 0.948",
+    "[ 244.0] rinsed rag -> dirt 0.00",
+    "[ 258.4] ceiling prints cleaned=0.57",
+    "[ 272.7] ceiling prints cleaned=0.74",
+    "[ 272.7] C1-16 ratio 1.00",
+    "[ 272.7] PASS C1-16 final cleaning  1.00",
+    "[ 278.2] PASS C1-17 after photos",
+    "[ 279.1] PASS report can be submitted  []",
+    "[ 282.6] PASS C1-18 report",
+    "[ 282.6] PASS ACH_CH1",
+    "[ 282.6] PASS validation (floating/camera)  []",
+    "[ 282.6] RESULT 16 / 16 checks passed"
+  ],
+  "passed": 16,
+  "scenario": "ch1",
+  "seconds": 282.575,
+  "total": 16
+}

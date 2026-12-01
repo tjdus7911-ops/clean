@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://4122t7ji3dwu"
+path="res://.godot/imported/bucket_metal_yellow_a.png-ec8b66090b095e06e090685191989263.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "60cce42b0b7ac0e2f5a6176ae4e24cd4"
+}
+
+[deps]
+
+source_file="res://assets/models/props/bucket_metal_yellow_a.png"
+dest_files=["res://.godot/imported/bucket_metal_yellow_a.png-ec8b66090b095e06e090685191989263.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

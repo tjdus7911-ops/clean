@@ -1,0 +1,88 @@
+{
+ "events": [
+  {
+   "event_id": "H1-01",
+   "chapter_id": "ch1",
+   "trigger_condition": "C1-06 done, wall unobserved >= 9 s, player > 2.5 m away",
+   "probability": 1.0,
+   "cooldown": 25,
+   "required_flags": [],
+   "blocked_flags": [],
+   "animation": "stain mask restore 0.85",
+   "audio": [
+    "wet_slap",
+    "wall_scratch"
+   ],
+   "completion_condition": "player looks at wall within 4.5 m",
+   "recovery_action": "none needed (non-blocking)",
+   "once": false
+  },
+  {
+   "event_id": "H1-02",
+   "chapter_id": "ch1",
+   "trigger_condition": "first wallpaper panel peeled",
+   "probability": 1.0,
+   "cooldown": 30,
+   "required_flags": [],
+   "blocked_flags": [],
+   "animation": "behind_wall vertex press",
+   "audio": [
+    "wall_press"
+   ],
+   "completion_condition": "3.6 s",
+   "recovery_action": "none",
+   "once": true
+  },
+  {
+   "event_id": "H1-03",
+   "chapter_id": "ch1",
+   "trigger_condition": "first UV trace documented",
+   "probability": 1.0,
+   "cooldown": 60,
+   "required_flags": [],
+   "blocked_flags": [],
+   "animation": "none",
+   "audio": [
+    "step_jangpan (behind player, mirrors player's steps)"
+   ],
+   "completion_condition": "7 echoed steps",
+   "recovery_action": "ends automatically when the player stops walking (steps only echo player steps)",
+   "once": true
+  },
+  {
+   "event_id": "H1-04",
+   "chapter_id": "ch1",
+   "trigger_condition": "remover A sprayed on the mirror",
+   "probability": 1.0,
+   "cooldown": 120,
+   "required_flags": [],
+   "blocked_flags": [],
+   "animation": "entity Cling -> Crawl across ceiling",
+   "audio": [
+    "power_down",
+    "ceiling_creak",
+    "sting_entity",
+    "ceiling_crawl"
+   ],
+   "completion_condition": "entity seen in light or 14 s timeout",
+   "recovery_action": "breaker restores power; chest light works without power",
+   "once": true
+  },
+  {
+   "event_id": "H1-05",
+   "chapter_id": "ch1",
+   "trigger_condition": "correct object sealed",
+   "probability": 1.0,
+   "cooldown": 60,
+   "required_flags": [],
+   "blocked_flags": [],
+   "animation": "none",
+   "audio": [
+    "box_knock x3"
+   ],
+   "completion_condition": "knocks played",
+   "recovery_action": "none",
+   "once": true
+  }
+ ]
+}

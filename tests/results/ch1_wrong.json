@@ -1,0 +1,185 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "fast-forward state ok",
+      "ok": true
+    },
+    {
+      "detail": "wall=1.00",
+      "name": "blocking test evidence (cloth stops regrowth)",
+      "ok": true
+    },
+    {
+      "detail": "{ \"progress\": 3, \"done\": true }",
+      "name": "C1-11 candidates examined",
+      "ok": true
+    },
+    {
+      "detail": "DX_ERR_EVIDENCE",
+      "name": "judgement rejects single evidence",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "C1-12 judgement filed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cloth removed from the mirror",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "C1-13 treated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "C1-13P power",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "C1-14 sealed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "wrong seal -> residual fails",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ACH_HASTY unlocked",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "doll taken out of the box",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ACH_RECHECK unlocked",
+      "ok": true
+    },
+    {
+      "detail": "{ \"wall\": 0.0793539191519, \"master\": 0.08009709948347, \"ward\": 0.27829351050878 }",
+      "name": "C1-15 residual pass",
+      "ok": true
+    },
+    {
+      "detail": "1.00",
+      "name": "C1-16 final cleaning",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "C1-17 after photos",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "name": "report can be submitted",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "C1-18 report",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ACH_CH1",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "name": "validation (floating/camera)",
+      "ok": true
+    }
+  ],
+  "log": [
+    "[   0.3] == CHAPTER 1 (wrong-judgement path)",
+    "[  12.5] PASS fast-forward state ok",
+    "[  17.3]   old_mirror inspected={ \"temp\": true, \"analyzer\": true }",
+    "[  22.1]   cassette inspected={ \"temp\": true, \"analyzer\": true }",
+    "[  27.0]   doll inspected={ \"temp\": true, \"analyzer\": true }",
+    "[  27.7]   interact focus='[E] 오래된 거울 집기' hit=Item_old_mirror/apt304 at (-2.949449, 1.249874, -7.100179) (player (-2.950021, 0.000065, -5.9))",
+    "[  30.2] mirror on floor at (-2.894993, -0.00417, -5.811993) up=(-0.001007, 0.999999, -0.000945)",
+    "[  32.1]   interact focus='[E] 반사면 차단 천 집기' hit=Item_cover_cloth/apt304 at (0.599737, 0.36761, -2.476363) (player (0.6, 0.000081, -3.250005))",
+    "[  32.4] holding cloth: true",
+    "[  32.5]   interact focus='[E] 오래된 거울에 차단 천 씌우기' hit=Item_old_mirror/apt304 at (-2.879955, 0.387788, -5.723484) (player (-2.894993, 0.000065, -4.911993))",
+    "[  32.8] mirror covered=true",
+    "[  59.9] PASS blocking test evidence (cloth stops regrowth)  wall=1.00",
+    "[  59.9] inspected: mirror={ \"temp\": true, \"analyzer\": true, \"look\": true } cassette={ \"temp\": true, \"analyzer\": true } doll={ \"temp\": true, \"analyzer\": true }",
+    "[  59.9] PASS C1-11 candidates examined  { \"progress\": 3, \"done\": true }",
+    "[  59.9] evidence: obs_behind/observation, regrowth_wall/regrowth, temp_item_mirror/temperature, ana_item_mirror/analyzer, temp_item_cassette/temperature, ana_item_cassette/analyzer, temp_item_doll/temperature, ana_item_doll/analyzer, block_mirror/block_test",
+    "[  60.7] PASS judgement rejects single evidence  DX_ERR_EVIDENCE",
+    "[  61.5] PASS C1-12 judgement filed",
+    "[  61.6]   interact focus='[E] 오래된 거울의 천 걷기' hit=Item_old_mirror/apt304 at (-2.8872, 0.398766, -5.723436) (player (-2.894993, 0.000065, -4.911993))",
+    "[  62.0] PASS cloth removed from the mirror",
+    "[  63.7] PASS C1-13 treated",
+    "[  63.7] PASS C1-13P power",
+    "[  63.9]   interact focus='[E] 봉인 용기 뚜껑 열기' hit=LidGrab/Lid at (-0.015778, 0.27, -2.569852) (player (-0, 0.000081, -3.5))",
+    "[  65.2]   lid_open=true",
+    "[  65.3]   interact focus='[E] 낡은 인형 집기' hit=Item_doll/apt304 at (-2.561483, 1.737399, -7.064407) (player (-2.576982, -0.000016, -6.349945))",
+    "[  65.9]   holding: Item_doll",
+    "[  66.1]   interact focus='[E] 낡은 인형 넣기' hit=@StaticBody3D@221/apt304 at (-0.015573, 0.2, -2.600811) (player (-0, 0.000081, -3.5))",
+    "[  67.0]   in box: doll",
+    "[  67.1]   interact focus='[E] 뚜껑 닫기' hit=LidGrab/Lid at (-0.000189, 0.385073, -2.33041) (player (-0, 0.000081, -3.5))",
+    "[  68.4]   lid_open=false",
+    "[  68.4]   interact focus='[E] 잠금장치 잠그기' hit=@StaticBody3D@224/@StaticBody3D@221 at (0.134936, 0.25, -2.765281) (player (-0, 0.000081, -3.5))",
+    "[  69.0]   interact focus='[E] 잠금장치 잠그기' hit=@StaticBody3D@226/@StaticBody3D@221 at (-0.135376, 0.25, -2.769607) (player (-0, 0.000081, -3.5))",
+    "[  69.7]   interact focus='[E] 봉인 라벨 작성' hit=@StaticBody3D@230/@StaticBody3D@221 at (-0.000324, 0.13, -2.74871) (player (-0, 0.000081, -3.5))",
+    "[  71.0] box sealed=true item=doll latches=[true, true] label=true",
+    "[  75.0] PASS C1-14 sealed",
+    "[  83.0] residual readings: { \"wall\": -1, \"master\": -1, \"ward\": -1 }",
+    "[  83.0] PASS wrong seal -> residual fails",
+    "[  83.0] PASS ACH_HASTY unlocked",
+    "[  83.0] --- correcting: unseal doll, treat mirror, reseal",
+    "[  86.8] PASS doll taken out of the box",
+    "[  96.3]   interact focus='[E] 두꺼비집 — 차단기 올리기' hit=IP_breaker/apt304 at (1.78, 1.783022, -0.542057) (player (1.280882, 0.000065, -0.55))",
+    "[  97.7]   lid_open=true",
+    "[  97.8]   interact focus='[E] 오래된 거울 집기' hit=Item_old_mirror/apt304 at (-2.887153, 0.420731, -5.723372) (player (-2.894993, 0.040498, -5.011991))",
+    "[  98.4]   holding: Item_old_mirror",
+    "[  98.5]   interact focus='[E] 오래된 거울 넣기' hit=@StaticBody3D@221/apt304 at (-0.015573, 0.2, -2.600728) (player (0.000003, 0.000116, -3.500004))",
+    "[  99.4]   in box: old_mirror",
+    "[  99.6]   interact focus='[E] 뚜껑 닫기' hit=LidGrab/Lid at (-0.000189, 0.385073, -2.33041) (player (-0, 0.000081, -3.5))",
+    "[ 100.8]   lid_open=false",
+    "[ 100.9]   interact focus='[E] 잠금장치 잠그기' hit=@StaticBody3D@224/@StaticBody3D@221 at (0.134936, 0.25, -2.765281) (player (-0, 0.000081, -3.5))",
+    "[ 101.5]   interact focus='[E] 잠금장치 잠그기' hit=@StaticBody3D@226/@StaticBody3D@221 at (-0.135376, 0.25, -2.769607) (player (-0, 0.000081, -3.5))",
+    "[ 102.1]   interact focus='[E] 봉인 라벨 작성' hit=@StaticBody3D@230/@StaticBody3D@221 at (-0.000324, 0.13, -2.74871) (player (-0, 0.000081, -3.5))",
+    "[ 103.4] box sealed=true item=old_mirror latches=[true, true] label=true",
+    "[ 115.5] residual readings: { \"wall\": 0.0793539191519, \"master\": 0.08009709948347, \"ward\": 0.27829351050878 }",
+    "[ 115.5] PASS ACH_RECHECK unlocked",
+    "[ 115.5] PASS C1-15 residual pass  { \"wall\": 0.0793539191519, \"master\": 0.08009709948347, \"ward\": 0.27829351050878 }",
+    "[ 145.7] rinsed mop -> dirt 0.00",
+    "[ 163.0] STAIN_hand_wall cleaned 0.883",
+    "[ 175.1] STAIN_hand_wall cleaned 0.978",
+    "[ 191.4] BEHIND_1 cleaned 0.731",
+    "[ 207.8] BEHIND_1 cleaned 0.943",
+    "[ 224.2] BEHIND_1 cleaned 0.973",
+    "[ 240.5] BEHIND_2 cleaned 0.424",
+    "[ 256.8] BEHIND_2 cleaned 0.758",
+    "[ 272.0] rinsed rag -> dirt 0.00",
+    "[ 276.0] BEHIND_2 cleaned 0.899",
+    "[ 292.3] BEHIND_2 cleaned 0.947",
+    "[ 306.7] ceiling prints cleaned=0.63",
+    "[ 321.1] ceiling prints cleaned=0.81",
+    "[ 321.1] C1-16 ratio 1.00",
+    "[ 321.1] PASS C1-16 final cleaning  1.00",
+    "[ 326.6] PASS C1-17 after photos",
+    "[ 327.5] PASS report can be submitted  []",
+    "[ 331.0] PASS C1-18 report",
+    "[ 331.0] PASS ACH_CH1",
+    "[ 331.0] PASS validation (floating/camera)  []",
+    "[ 331.0] RESULT 20 / 20 checks passed"
+  ],
+  "passed": 20,
+  "scenario": "ch1",
+  "seconds": 330.979,
+  "total": 20
+}

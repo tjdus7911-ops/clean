@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "P01 talk",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "P02 notebook",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "P03 request",
+      "ok": true
+    },
+    {
+      "detail": "tools=9",
+      "name": "P04 ppe+bag",
+      "ok": true
+    },
+    {
+      "detail": "0.99",
+      "name": "P05 coffee cleaned >=90%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "P06 uv mark",
+      "ok": false
+    },
+    {
+      "detail": "",
+      "name": "P07 analyzer sample",
+      "ok": false
+    },
+    {
+      "detail": "",
+      "name": "P08 sealed",
+      "ok": false
+    },
+    {
+      "detail": "",
+      "name": "P09 leave",
+      "ok": false
+    }
+  ],
+  "log": [
+    "[   0.3] == PROLOGUE",
+    "[  22.1] screenshot p00_office_start",
+    "[  22.1]   interact focus='[E] 대표와 대화' hit=@StaticBody3D@86/office at (3.051846, 1.527716, -5.05) (player (3.05, 0.000081, -4.05))",
+    "[  27.1] screenshot p01_talk_kang",
+    "[  43.7] PASS P01 talk",
+    "[  44.6]   interact focus='[E] 업무수첩 챙기기' hit=IP_notebook/office at (5.750391, 0.84, -5.606037) (player (5.75, -0.001582, -4.75))",
+    "[  44.9] PASS P02 notebook",
+    "[  45.3]   interact focus='[E] 의뢰서 확인' hit=IP_request/office at (5.315665, 0.82, -5.592153) (player (5.75, -0.001582, -4.75))",
+    "[  49.6] screenshot p03_notebook_request",
+    "[  50.3] PASS P03 request",
+    "[  50.6]   interact focus='[E] 작업복 보관함 — 보호장비 챙기기' hit=IP_locker/office at (8.104239, 1.291135, -3.35) (player (8.1, 0.00094, -3.070785))",
+    "[  52.5]   interact focus='[E] 도구 가방 챙기기' hit=IP_toolbag/office at (8.809252, 1.091766, -4.85) (player (8.719055, 0.00005, -5.646386))",
+    "[  53.2] PASS P04 ppe+bag  tools=9",
+    "[  64.0] coffee cleaned 0.99",
+    "[  67.1] screenshot p05_mop_coffee",
+    "[  67.1] PASS P05 coffee cleaned >=90%  0.99",
+    "[  71.8] screenshot p06_uv_practice",
+    "[  71.8] FAIL P06 uv mark",
+    "[  79.2] screenshot p07_analyzer",
+    "[  79.2] evidence: [[\"ana_item_sample_jar\", [\"ITEM_SAMPLE_JAR\", \"0.67\"]]]  analyzer using=analyzer",
+    "[  79.2] FAIL P07 analyzer sample",
+    "[  79.7]   interact focus='[E] 봉인 용기 뚜껑 열기' hit=LidGrab/Lid at (7.734453, 1.12, -4.85391) (player (7.75, 0.000065, -5.75))",
+    "[  81.0]   lid_open=true",
+    "[  81.3]   interact focus='[E] 연습용 머그컵 집기' hit=Item_practice_mug/office at (8.362767, 0.939858, -4.788111) (player (8.350106, -0.000065, -5.430942))",
+    "[  81.9]   holding: Item_practice_mug",
+    "[  82.2]   interact focus='[E] 연습용 머그컵 넣기' hit=@StaticBody3D@99/office at (7.749012, 1.05, -4.917066) (player (7.75, 0.000065, -5.75))",
+    "[  83.2]   in box: practice_mug",
+    "[  83.4]   interact focus='[E] 뚜껑 닫기' hit=LidGrab/Lid at (7.749779, 1.216632, -4.585351) (player (7.75, 0.000065, -5.75))",
+    "[  84.8]   lid_open=false",
+    "[  85.0]   interact focus='[E] 잠금장치 잠그기' hit=@StaticBody3D@102/@StaticBody3D@99 at (7.884017, 1.073614, -5.02) (player (7.75, 0.000065, -5.75))",
+    "[  85.9]   interact focus='[E] 잠금장치 잠그기' hit=@StaticBody3D@104/@StaticBody3D@99 at (7.614693, 1.070369, -5.02) (player (7.75, 0.000065, -5.75))",
+    "[  86.8]   interact focus='[E] 봉인 라벨 작성' hit=@StaticBody3D@108/@StaticBody3D@99 at (7.749662, 0.958918, -5) (player (7.75, 0.000065, -5.75))",
+    "[  88.3] box sealed=true item=practice_mug latches=[true, true] label=true",
+    "[  90.9] screenshot p08_sealed_practice",
+    "[  90.9] FAIL P08 sealed",
+    "[  90.9]   interact focus='[E] 아직 실습이 남았다' hit=IP_exit/office at (4.999, 1.077501, -0.45) (player (5, 0.000065, -1.5))",
+    "[  91.3] FAIL P09 leave",
+    "[  91.3] == CHAPTER 1",
+    "[ 122.6] timeout waiting for level apt304",
+    "[ 125.7] screenshot c00_corridor",
+    "[ 125.7] RESULT 5 / 9 checks passed"
+  ],
+  "passed": 5,
+  "scenario": "full",
+  "seconds": 125.69,
+  "total": 9
+}

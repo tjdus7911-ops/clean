@@ -1,0 +1,30 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "save file written",
+      "ok": true
+    },
+    {
+      "detail": "0.030 vs 0.030",
+      "name": "stain mask restored",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "evidence restored",
+      "ok": true
+    }
+  ],
+  "log": [
+    "[   0.4] == SAVE/LOAD",
+    "[   9.2] PASS save file written",
+    "[  11.3] PASS stain mask restored  0.030 vs 0.030",
+    "[  11.3] PASS evidence restored",
+    "[  11.3] RESULT 3 / 3 checks passed"
+  ],
+  "passed": 3,
+  "scenario": "saveload",
+  "seconds": 11.289,
+  "total": 3
+}

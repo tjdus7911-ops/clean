@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "detail": "2.33 m",
+      "name": "WASD moves the player (1.5 s ≈ 2.3 m)",
+      "ok": true
+    },
+    {
+      "detail": "Δyaw=-7.200",
+      "name": "mouse turns the view",
+      "ok": true
+    },
+    {
+      "detail": "86.0°",
+      "name": "pitch is clamped",
+      "ok": true
+    },
+    {
+      "detail": "1.62",
+      "name": "eye height 1.5–1.75 m",
+      "ok": true
+    },
+    {
+      "detail": "1.02",
+      "name": "crouch lowers the view",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "E picks up an object",
+      "ok": true
+    },
+    {
+      "detail": "z=1.70",
+      "name": "held object stays out of the wall",
+      "ok": true
+    },
+    {
+      "detail": "y=-0.00",
+      "name": "G drops it onto the floor",
+      "ok": true
+    }
+  ],
+  "log": [
+    "[   0.4] == CONTROLS",
+    "[  10.7] PASS WASD moves the player (1.5 s ≈ 2.3 m)  2.33 m",
+    "[  10.8] PASS mouse turns the view  Δyaw=-7.200",
+    "[  10.8] PASS pitch is clamped  86.0°",
+    "[  10.8] PASS eye height 1.5–1.75 m  1.62",
+    "[  11.9] PASS crouch lowers the view  1.02",
+    "[  13.1]   interact focus='[E] 도구 가방 집기' hit=Item_toolbag/apt304 at (1.140951, 0.331756, 1.487753) (player (0.350002, 0.000852, 1.5))",
+    "[  13.3] PASS E picks up an object",
+    "[  14.4] PASS held object stays out of the wall  z=1.70",
+    "[  16.0] PASS G drops it onto the floor  y=-0.00",
+    "[  16.0] RESULT 8 / 8 checks passed"
+  ],
+  "passed": 8,
+  "scenario": "controls",
+  "seconds": 16.002,
+  "total": 8
+}

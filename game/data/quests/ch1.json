@@ -1,0 +1,423 @@
+{
+ "chapter": "ch1",
+ "quests": [
+  {
+   "id": "C1-01",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_01",
+   "description_key": "QD_C1_01",
+   "prerequisites": [],
+   "target_count": 1,
+   "required_objects": [],
+   "completion_condition": "player inside apartment",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_01_1",
+    "H_C1_01_2",
+    "H_C1_01_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "C1-02",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_02",
+   "description_key": "QD_C1_02",
+   "prerequisites": [
+    "C1-01"
+   ],
+   "target_count": 1,
+   "required_objects": [],
+   "completion_condition": "PPE interaction at entrance",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_02_1",
+    "H_C1_02_2",
+    "H_C1_02_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "C1-03",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_03",
+   "description_key": "QD_C1_03",
+   "prerequisites": [
+    "C1-02"
+   ],
+   "target_count": 1,
+   "required_objects": [
+    "toolbag"
+   ],
+   "completion_condition": "tool bag dropped inside taped area",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_03_1",
+    "H_C1_03_2",
+    "H_C1_03_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": true,
+   "optional": false
+  },
+  {
+   "id": "C1-04",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_04",
+   "description_key": "QD_C1_04",
+   "prerequisites": [
+    "C1-03"
+   ],
+   "target_count": 3,
+   "required_objects": [],
+   "completion_condition": "3 photo zones (wall, master, floor) framed before cleaning",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_04_1",
+    "H_C1_04_2",
+    "H_C1_04_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "C1-05",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_05",
+   "description_key": "QD_C1_05",
+   "prerequisites": [
+    "C1-04"
+   ],
+   "target_count": 100,
+   "required_objects": [],
+   "completion_condition": "average floor grime cleaned >= 95%",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_05_1",
+    "H_C1_05_2",
+    "H_C1_05_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": true,
+   "optional": false
+  },
+  {
+   "id": "C1-06",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_06",
+   "description_key": "QD_C1_06",
+   "prerequisites": [
+    "C1-05"
+   ],
+   "target_count": 1,
+   "required_objects": [],
+   "completion_condition": "hand wall + wallpaper panels cleaned >= 90%",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_06_1",
+    "H_C1_06_2",
+    "H_C1_06_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "C1-07",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_07",
+   "description_key": "QD_C1_07",
+   "prerequisites": [
+    "C1-06"
+   ],
+   "target_count": 1,
+   "required_objects": [],
+   "completion_condition": "regrowth happened while unobserved and the player looked at the wall again",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_07_1",
+    "H_C1_07_2",
+    "H_C1_07_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": true,
+   "optional": false
+  },
+  {
+   "id": "C1-08",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_08",
+   "description_key": "QD_C1_08",
+   "prerequisites": [
+    "C1-07"
+   ],
+   "target_count": 2,
+   "required_objects": [],
+   "completion_condition": "2 wallpaper panels peeled with scraper (H1-02 on first)",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_08_1",
+    "H_C1_08_2",
+    "H_C1_08_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "C1-09",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_09",
+   "description_key": "QD_C1_09",
+   "prerequisites": [
+    "C1-08"
+   ],
+   "target_count": 3,
+   "required_objects": [],
+   "completion_condition": "3 UV traces revealed (H1-03 footsteps)",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_09_1",
+    "H_C1_09_2",
+    "H_C1_09_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": true,
+   "optional": false
+  },
+  {
+   "id": "C1-10",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_10",
+   "description_key": "QD_C1_10",
+   "prerequisites": [
+    "C1-09"
+   ],
+   "target_count": 1,
+   "required_objects": [],
+   "completion_condition": "wardrobe centre door opened",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_10_1",
+    "H_C1_10_2",
+    "H_C1_10_3"
+   ],
+   "hint_target": "hint_wardrobe",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "C1-11",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_11",
+   "description_key": "QD_C1_11",
+   "prerequisites": [
+    "C1-10"
+   ],
+   "target_count": 3,
+   "required_objects": [],
+   "completion_condition": "each candidate inspected with >= 2 methods",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_11_1",
+    "H_C1_11_2",
+    "H_C1_11_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "C1-12",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_12",
+   "description_key": "QD_C1_12",
+   "prerequisites": [
+    "C1-11"
+   ],
+   "target_count": 1,
+   "required_objects": [],
+   "completion_condition": "judgement filed with >= 2 independent evidence categories",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_12_1",
+    "H_C1_12_2",
+    "H_C1_12_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": true,
+   "optional": false
+  },
+  {
+   "id": "C1-13",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_13",
+   "description_key": "QD_C1_13",
+   "prerequisites": [
+    "C1-12"
+   ],
+   "target_count": 1,
+   "required_objects": [],
+   "completion_condition": "special remover sprayed on a candidate (A on mirror triggers H1-04)",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_13_1",
+    "H_C1_13_2",
+    "H_C1_13_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "C1-13P",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_13P",
+   "description_key": "QD_C1_13P",
+   "prerequisites": [
+    "C1-13"
+   ],
+   "target_count": 1,
+   "required_objects": [],
+   "completion_condition": "power restored at breaker (or never lost)",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_13P_1",
+    "H_C1_13P_2",
+    "H_C1_13P_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "C1-14",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_14",
+   "description_key": "QD_C1_14",
+   "prerequisites": [
+    "C1-13P"
+   ],
+   "target_count": 1,
+   "required_objects": [],
+   "completion_condition": "object sealed: lid closed, 2 latches, label written",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_14_1",
+    "H_C1_14_2",
+    "H_C1_14_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": true,
+   "optional": false
+  },
+  {
+   "id": "C1-15",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_15",
+   "description_key": "QD_C1_15",
+   "prerequisites": [
+    "C1-14"
+   ],
+   "target_count": 3,
+   "required_objects": [],
+   "completion_condition": "analyzer samples < 0.6 at 3 residual check points",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_15_1",
+    "H_C1_15_2",
+    "H_C1_15_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "C1-16",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_16",
+   "description_key": "QD_C1_16",
+   "prerequisites": [
+    "C1-15"
+   ],
+   "target_count": 100,
+   "required_objects": [],
+   "completion_condition": "all remaining contamination >= 85% cleaned",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_16_1",
+    "H_C1_16_2",
+    "H_C1_16_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "C1-17",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_17",
+   "description_key": "QD_C1_17",
+   "prerequisites": [
+    "C1-16"
+   ],
+   "target_count": 3,
+   "required_objects": [],
+   "completion_condition": "3 photo zones framed after cleaning",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_17_1",
+    "H_C1_17_2",
+    "H_C1_17_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": true,
+   "optional": false
+  },
+  {
+   "id": "C1-18",
+   "chapter_id": "ch1",
+   "title_key": "Q_C1_18",
+   "description_key": "QD_C1_18",
+   "prerequisites": [
+    "C1-17"
+   ],
+   "target_count": 1,
+   "required_objects": [],
+   "completion_condition": "report submitted from notebook",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_C1_18_1",
+    "H_C1_18_2",
+    "H_C1_18_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  }
+ ]
+}

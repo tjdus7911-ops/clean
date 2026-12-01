@@ -1,0 +1,221 @@
+{
+ "chapter": "prologue",
+ "quests": [
+  {
+   "id": "P01",
+   "chapter_id": "prologue",
+   "title_key": "Q_P01",
+   "description_key": "QD_P01",
+   "prerequisites": [],
+   "target_count": 1,
+   "required_objects": [
+    "npc_kang"
+   ],
+   "completion_condition": "dialogue intro finished",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_P01_1",
+    "H_P01_2",
+    "H_P01_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "P02",
+   "chapter_id": "prologue",
+   "title_key": "Q_P02",
+   "description_key": "QD_P02",
+   "prerequisites": [
+    "P01"
+   ],
+   "target_count": 1,
+   "required_objects": [
+    "notebook"
+   ],
+   "completion_condition": "notebook taken from staff desk",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_P02_1",
+    "H_P02_2",
+    "H_P02_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "P03",
+   "chapter_id": "prologue",
+   "title_key": "Q_P03",
+   "description_key": "QD_P03",
+   "prerequisites": [
+    "P02"
+   ],
+   "target_count": 1,
+   "required_objects": [
+    "request_doc"
+   ],
+   "completion_condition": "request opened in notebook",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_P03_1",
+    "H_P03_2",
+    "H_P03_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "P04",
+   "chapter_id": "prologue",
+   "title_key": "Q_P04",
+   "description_key": "QD_P04",
+   "prerequisites": [
+    "P03"
+   ],
+   "target_count": 2,
+   "required_objects": [
+    "locker",
+    "toolbag_office"
+   ],
+   "completion_condition": "locker PPE + tool bag taken",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_P04_1",
+    "H_P04_2",
+    "H_P04_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "P05",
+   "chapter_id": "prologue",
+   "title_key": "Q_P05",
+   "description_key": "QD_P05",
+   "prerequisites": [
+    "P04"
+   ],
+   "target_count": 100,
+   "required_objects": [
+    "STAIN_coffee_practice"
+   ],
+   "completion_condition": "coffee spill >= 90% mopped",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_P05_1",
+    "H_P05_2",
+    "H_P05_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": true,
+   "optional": false
+  },
+  {
+   "id": "P06",
+   "chapter_id": "prologue",
+   "title_key": "Q_P06",
+   "description_key": "QD_P06",
+   "prerequisites": [
+    "P05"
+   ],
+   "target_count": 1,
+   "required_objects": [
+    "UVT_practice"
+   ],
+   "completion_condition": "UV practice mark revealed",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_P06_1",
+    "H_P06_2",
+    "H_P06_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "P07",
+   "chapter_id": "prologue",
+   "title_key": "Q_P07",
+   "description_key": "QD_P07",
+   "prerequisites": [
+    "P06"
+   ],
+   "target_count": 1,
+   "required_objects": [
+    "sample_jar"
+   ],
+   "completion_condition": "analyzer sample recorded near sample jar",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_P07_1",
+    "H_P07_2",
+    "H_P07_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "P08",
+   "chapter_id": "prologue",
+   "title_key": "Q_P08",
+   "description_key": "QD_P08",
+   "prerequisites": [
+    "P07"
+   ],
+   "target_count": 1,
+   "required_objects": [
+    "practice_box",
+    "practice_mug"
+   ],
+   "completion_condition": "practice mug sealed in practice box",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_P08_1",
+    "H_P08_2",
+    "H_P08_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  },
+  {
+   "id": "P09",
+   "chapter_id": "prologue",
+   "title_key": "Q_P09",
+   "description_key": "QD_P09",
+   "prerequisites": [
+    "P08"
+   ],
+   "target_count": 1,
+   "required_objects": [
+    "exit"
+   ],
+   "completion_condition": "exit door used",
+   "unlock_quests": [],
+   "trigger_events": [],
+   "hint_keys": [
+    "H_P09_1",
+    "H_P09_2",
+    "H_P09_3"
+   ],
+   "hint_target": "",
+   "checkpoint_on_complete": false,
+   "optional": false
+  }
+ ]
+}
