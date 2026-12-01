@@ -408,6 +408,20 @@ func fast_forward_to_inspection() -> void:
 		Quests.complete(id, true)
 	lv._deploy_bag()
 	await teleport(Vector3(-2.6, 0.05, -5.2))
+	if shots:
+		# real scraper pull on the first sheet for the visual record
+		await tool(KEY_7)
+		var wp: WallpaperPanel = lv.stains["WP_1"]
+		await teleport(Vector3(wp.center.x + 0.85, 0.05, wp.center.z), wp.uv_to_world(Vector2(0.5, 0.03)))
+		await mouse_button(MOUSE_BUTTON_LEFT, true)
+		for i in 90:
+			mouse_move(Vector2(0, 14))
+			await frames(1)
+			if i == 45:
+				await shot("f08_peeling")
+		await mouse_button(MOUSE_BUTTON_LEFT, false)
+		L("rendered peel: %.2f" % wp.peel)
+		await key(KEY_Q)
 	for k in ["WP_1", "WP_2"]:
 		lv.stains[k].set_peel(1.0)
 	for k in ["STAIN_hand_wall"]:
@@ -416,6 +430,9 @@ func fast_forward_to_inspection() -> void:
 	Evidence.add("regrowth_wall", "regrowth", "EV_REGROWTH", ["1"], ["type:A"], 1)
 	lv.doors["ward_L"].set_open(true); lv.doors["ward_R"].set_open(true)
 	await wait(1.5)
+	P().look_at_point(lv.stains["BEHIND_1"].center)
+	await teleport(Vector3(0.6, 0.05, -5.6), lv.stains["BEHIND_1"].center)
+	await shot("f08_behind_wallpaper")
 	check("fast-forward state ok", Quests.is_done("C1-10") and Game.flag("bag_deployed"))
 
 func ch1_first_half() -> void:

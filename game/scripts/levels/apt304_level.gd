@@ -220,6 +220,7 @@ func _process(delta: float) -> void:
 	# C1-01: entered the apartment
 	if Quests.is_active("C1-01") and pp.z < -0.35 and abs(pp.x) < 5.0:
 		Quests.complete("C1-01")
+		Dialogue.say("", "MSG_LIGHTS", 4.5)
 	# C1-03: bag set down inside the taped area
 	if Quests.is_active("C1-03") and player.held != toolbag and not toolbag.freeze:
 		if toolbag.global_position.distance_to(markers["toolbag"].global_position) < 0.55 and toolbag.linear_velocity.length() < 0.05:

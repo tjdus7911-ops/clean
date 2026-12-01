@@ -11,7 +11,8 @@ godot --path game res://dev/autotest.tscn -- autotest scenario=<prologue|ch1|ful
 | ch1 fast (정답) | 16/16 |
 | ch1 fast wrong (인형 봉인 → 잔류 실패 → 해제 → 거울 재처리 → 재봉인) | 20/20 |
 | saveload | 3/3 (마스크·증거 복원) |
-| full + shots (렌더링, 스크린샷) | docs/qa_screens 참고 |
+| ch1 전체(청소부터 보고까지, 단축 없음) | 27/27 |
+| ch1 fast + shots (실제 렌더링 Vulkan/llvmpipe, 고정 30fps) | 16/16, 캡처 docs/qa_screens/ |
 결과 JSON: tests/results/*.json
 
 ## 레벨 로드 시 자동 검증 (모든 플레이에서 실행)

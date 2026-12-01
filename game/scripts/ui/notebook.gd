@@ -241,7 +241,7 @@ func _page_evidence() -> void:
 		if list.is_empty(): continue
 		_t(tr("EVCAT_" + cat.to_upper()), 19, Color(0.35, 0.32, 0.28))
 		for e in list:
-			_hand("%s  %s" % [e["time"], Evidence.text(e)], 25)
+			_hand("%s  %s" % [e["time"], Evidence.text(e)], 31)
 	# recordings
 	var recs := Evidence.recordings.filter(func(r): return r["site"] == site)
 	if not recs.is_empty():
@@ -373,7 +373,7 @@ func _page_personal() -> void:
 		_t(tr("NB_NONE"), 16, Color(0.5, 0.48, 0.44))
 	for n in notes:
 		_t(tr(n[0]), 19, Color(0.35, 0.32, 0.28))
-		_hand(tr(n[1]), 26)
+		_hand(tr(n[1]), 32)
 		page_root.add_child(HSeparator.new())
 
 func _page_report() -> void:

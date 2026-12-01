@@ -23,7 +23,8 @@ var col_shape: CollisionShape3D
 var yaw := 0.0
 var pitch := 0.0
 var look_scale := 1.0          # tools reduce this while working (wiping) or set 0 (peeling)
-var mouse_delta := Vector2.ZERO  # this frame's raw mouse motion (for tools)
+var mouse_delta := Vector2.ZERO  # mouse motion of the current render frame (read by tools)
+var _mouse_accum := Vector2.ZERO
 var crouching := false
 var eye := EYE_STAND
 var _step_dist := 0.0
@@ -102,7 +103,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseMotion and (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or Game.autotest):
 		var rel: Vector2 = event.relative
-		mouse_delta += rel
+		_mouse_accum += rel
 		if _held_rot_mode or _inspecting:
 			_inspect_rot = Basis(Vector3.UP, rel.x * 0.006) * Basis(Vector3.RIGHT, rel.y * 0.006) * _inspect_rot
 			return
@@ -245,7 +246,11 @@ func _physics_process(delta: float) -> void:
 	head.position.x = cos(_bob) * 0.008 * shake
 	_update_held(delta)
 	_update_focus()
-	mouse_delta = Vector2.ZERO
+
+func _process(_delta: float) -> void:
+	# tools (children) are processed after the player, so they all see this frame's motion exactly once
+	mouse_delta = _mouse_accum
+	_mouse_accum = Vector2.ZERO
 
 func _set_crouch(on: bool) -> void:
 	if not on:

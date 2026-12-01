@@ -17,14 +17,14 @@
     }
   ],
   "log": [
-    "[   0.4] == SAVE/LOAD",
-    "[   9.2] PASS save file written",
-    "[  11.3] PASS stain mask restored  0.030 vs 0.030",
-    "[  11.3] PASS evidence restored",
-    "[  11.3] RESULT 3 / 3 checks passed"
+    "[   0.3] == SAVE/LOAD",
+    "[   9.3] PASS save file written",
+    "[  11.6] PASS stain mask restored  0.030 vs 0.030",
+    "[  11.6] PASS evidence restored",
+    "[  11.6] RESULT 3 / 3 checks passed"
   ],
   "passed": 3,
   "scenario": "saveload",
-  "seconds": 11.289,
+  "seconds": 11.57,
   "total": 3
 }

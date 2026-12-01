@@ -259,6 +259,7 @@ for k, ko, en, ja in [
     ("MSG_THERMO_HOLD", "측정을 유지한 채 우클릭으로 기록한다.", "Keep measuring, then right-click to log.", "測定を続けたまま右クリックで記録。"),
     ("MSG_REC_TOO_SHORT", "너무 짧다. 몇 초는 녹음해야 한다.", "Too short. Record for a few seconds.", "短すぎる。数秒は録音しないと。"),
     ("MSG_JUDGE_FIRST", "제거제는 판단을 기록한 뒤에 쓴다. (업무수첩 → 현장 판단)", "File your judgement before using removers. (Notebook → Judgement)", "除去剤は判断を記録してから使う。（手帳 → 現場判断）"),
+    ("MSG_LIGHTS", "안쪽은 불이 꺼져 있다. 문 옆 벽 스위치(E)를 켜거나 F로 랜턴을 켜자.", "The rooms are dark. Use the wall switches by the doors (E) or your chest lamp (F).", "部屋は暗い。ドア横のスイッチ(E)か、Fで胸ライトを点けよう。"),
     ("MSG_NO_POWER", "전기가 나갔다.", "No power.", "電気が来ていない。"),
     ("MSG_DARK_FLASHLIGHT", "F — 손전등", "F — flashlight", "F — 懐中電灯"),
     ("MSG_FIND_BREAKER", "현관 두꺼비집을 확인하자.", "Check the fuse box by the entrance.", "玄関のブレーカーを確認しよう。"),
