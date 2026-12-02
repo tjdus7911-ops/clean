@@ -298,6 +298,7 @@ MENU_LOCKED,잠김,Locked,未解放
 MENU_NEW,새 게임,New Game,ニューゲーム
 MENU_QUIT,종료,Quit,終了
 MENU_SETTINGS,설정,Settings,設定
+MENU_SUBTITLE,비정상 현장 전문 특수청소 — 새벽환경,Abnormal-site special cleaning — Saebyeok Environment,異常現場専門の特殊清掃 — セビョク環境
 MSG_DARK_FLASHLIGHT,F — 손전등,F — flashlight,F — 懐中電灯
 MSG_FIND_BREAKER,현관 두꺼비집을 확인하자.,Check the fuse box by the entrance.,玄関のブレーカーを確認しよう。
 MSG_FINISH_PRACTICE,실습을 마치고 출발하자.,Finish the training first.,実習を終えてから出発しよう。

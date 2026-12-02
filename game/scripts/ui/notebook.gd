@@ -36,9 +36,9 @@ func _ready() -> void:
 	tabs.custom_minimum_size = Vector2(190, 0)
 	tabs.add_theme_constant_override("separation", 4)
 	hb.add_child(tabs)
-	var brand := UIStyle.label(tr("NB_BRAND"), 13, Color(0.4, 0.38, 0.34))
+	var brand := UIStyle.wlabel(tr("NB_BRAND"), 13, Color(0.4, 0.38, 0.34))
 	tabs.add_child(brand)
-	var title := UIStyle.label(tr("NB_TITLE"), 26, UIStyle.INK, true)
+	var title := UIStyle.wlabel(tr("NB_TITLE"), 26, UIStyle.INK, true)
 	tabs.add_child(title)
 	tabs.add_child(HSeparator.new())
 	for p in PAGES:
@@ -48,7 +48,7 @@ func _ready() -> void:
 		tabs.add_child(b)
 	var sp := Control.new(); sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tabs.add_child(sp)
-	tabs.add_child(UIStyle.label(tr("NB_CLOSE_HINT"), 13, Color(0.4, 0.38, 0.34)))
+	tabs.add_child(UIStyle.wlabel(tr("NB_CLOSE_HINT"), 13, Color(0.4, 0.38, 0.34)))
 	var vs := VSeparator.new()
 	hb.add_child(vs)
 	scroll = ScrollContainer.new()
@@ -131,10 +131,10 @@ func show_page(p: String) -> void:
 	scroll.scroll_vertical = 0
 
 func _h(text: String, size := 26) -> void:
-	page_root.add_child(UIStyle.label(text, size, UIStyle.INK, true))
+	page_root.add_child(UIStyle.wlabel(text, size, UIStyle.INK, true))
 
 func _t(text: String, size := 18, color := UIStyle.INK) -> Label:
-	var l := UIStyle.label(text, size, color)
+	var l := UIStyle.wlabel(text, size, color)
 	page_root.add_child(l)
 	return l
 
@@ -159,10 +159,10 @@ func _page_request() -> void:
 	for k in ["no", "address", "client", "report", "request", "pay"]:
 		if info.has(k):
 			var hb := HBoxContainer.new()
-			var a := UIStyle.label(tr("REQ_" + k.to_upper()), 17, Color(0.4, 0.37, 0.32))
+			var a := UIStyle.wlabel(tr("REQ_" + k.to_upper()), 17, Color(0.4, 0.37, 0.32))
 			a.custom_minimum_size = Vector2(130, 0)
 			hb.add_child(a)
-			var b := UIStyle.label(tr(info[k]), 18)
+			var b := UIStyle.wlabel(tr(info[k]), 18)
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			hb.add_child(b)
 			page_root.add_child(hb)
@@ -230,7 +230,7 @@ func _page_evidence() -> void:
 		var zones: Array = ph["zones"]
 		if not zones.is_empty():
 			cap += " · " + ", ".join(zones.map(func(z): return tr("ZONE_" + z)))
-		v.add_child(UIStyle.label(cap, 13, Color(0.3, 0.28, 0.25)))
+		v.add_child(UIStyle.wlabel(cap, 13, Color(0.3, 0.28, 0.25)))
 		grid.add_child(v)
 	if n == 0:
 		_t(tr("NB_NONE"), 16, Color(0.5, 0.48, 0.44))
@@ -385,10 +385,10 @@ func _page_report() -> void:
 	var r: Dictionary = lv.report_data()
 	for row in r["rows"]:
 		var hb := HBoxContainer.new()
-		var a := UIStyle.label(tr(row[0]), 17, Color(0.4, 0.37, 0.32))
+		var a := UIStyle.wlabel(tr(row[0]), 17, Color(0.4, 0.37, 0.32))
 		a.custom_minimum_size = Vector2(220, 0)
 		hb.add_child(a)
-		var b := UIStyle.label(str(row[1]), 18)
+		var b := UIStyle.wlabel(str(row[1]), 18)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hb.add_child(b)
 		page_root.add_child(hb)

@@ -32,11 +32,11 @@ func _ready() -> void:
 	root.add_child(tb)
 	var head := UIStyle.shadowed(UIStyle.label(tr("HUD_CURRENT_TASK"), 15, UIStyle.HUD_DIM))
 	tb.add_child(head)
-	task_title = UIStyle.shadowed(UIStyle.label("", 22, UIStyle.HUD_TEXT))
+	task_title = UIStyle.shadowed(UIStyle.wlabel("", 22, UIStyle.HUD_TEXT))
 	tb.add_child(task_title)
-	task_progress = UIStyle.shadowed(UIStyle.label("", 16, UIStyle.HUD_DIM))
+	task_progress = UIStyle.shadowed(UIStyle.wlabel("", 16, UIStyle.HUD_DIM))
 	tb.add_child(task_progress)
-	hint_label = UIStyle.shadowed(UIStyle.label("", 16, Color(0.95, 0.85, 0.55)))
+	hint_label = UIStyle.shadowed(UIStyle.wlabel("", 16, Color(0.95, 0.85, 0.55)))
 	tb.add_child(hint_label)
 	# crosshair
 	crosshair = Control.new()
@@ -47,11 +47,12 @@ func _ready() -> void:
 		crosshair.draw_circle(Vector2.ZERO, 1.7, Color(1, 1, 1, 0.85)))
 	root.add_child(crosshair)
 	# prompt
-	prompt = UIStyle.shadowed(UIStyle.label("", 19, UIStyle.HUD_TEXT))
+	prompt = UIStyle.shadowed(UIStyle.wlabel("", 19, UIStyle.HUD_TEXT))
 	prompt.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	prompt.position = Vector2(-500, -250)
 	prompt.size = Vector2(1000, 40)
+	prompt.custom_minimum_size = Vector2(1000, 0)
 	prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	root.add_child(prompt)
 	# tool (bottom-right)
@@ -79,11 +80,11 @@ func _ready() -> void:
 	subtitle_bg.custom_minimum_size = Vector2(1200, 0)
 	subtitle_bg.visible = false
 	root.add_child(subtitle_bg)
-	subtitle = UIStyle.label("", 24, Color(0.95, 0.94, 0.9))
+	subtitle = UIStyle.wlabel("", 24, Color(0.95, 0.94, 0.9))
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	subtitle_bg.add_child(subtitle)
 	# toast (top-right)
-	toast = UIStyle.shadowed(UIStyle.label("", 17, UIStyle.HUD_TEXT))
+	toast = UIStyle.shadowed(UIStyle.wlabel("", 17, UIStyle.HUD_TEXT))
 	toast.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	toast.position = Vector2(-520, 36)
 	toast.custom_minimum_size = Vector2(480, 0)

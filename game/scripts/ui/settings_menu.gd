@@ -8,15 +8,18 @@ var _rebinding := ""
 var _rebind_btn: Button
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var bg := ColorRect.new(); bg.color = Color(0.05, 0.05, 0.05, 0.92); bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	anchor_right = 1.0; anchor_bottom = 1.0
+	offset_left = 0; offset_top = 0; offset_right = 0; offset_bottom = 0
+	var bg := ColorRect.new(); bg.color = Color(0.04, 0.04, 0.045, 0.94)
+	bg.anchor_right = 1.0; bg.anchor_bottom = 1.0
 	add_child(bg)
 	var sc := ScrollContainer.new()
-	sc.position = Vector2(120, 80)
-	sc.size = Vector2(1100, 880)
-	sc.custom_minimum_size = Vector2(1100, 860)
+	sc.anchor_right = 1.0; sc.anchor_bottom = 1.0
+	sc.offset_left = 110; sc.offset_top = 70; sc.offset_right = -110; sc.offset_bottom = -50
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(sc)
 	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 8)
 	sc.add_child(v)
 	v.add_child(UIStyle.label(tr("MENU_SETTINGS"), 34, UIStyle.HUD_TEXT, true))
@@ -46,7 +49,9 @@ func _ready() -> void:
 	kg.add_theme_constant_override("h_separation", 40)
 	v.add_child(kg)
 	for a in ["move_forward", "move_back", "move_left", "move_right", "sprint", "crouch", "interact", "rotate_item", "drop_item", "flashlight", "notebook", "camera_tool", "holster"]:
-		kg.add_child(UIStyle.label(tr("KEY_" + a.to_upper()), 18, UIStyle.HUD_DIM))
+		var kl := UIStyle.label(tr("KEY_" + a.to_upper()), 18, UIStyle.HUD_DIM)
+		kl.custom_minimum_size = Vector2(300, 30)
+		kg.add_child(kl)
 		var b := UIStyle.flat_button(Settings.key_name(a), 18, UIStyle.HUD_TEXT)
 		b.pressed.connect(func():
 			_rebinding = a; _rebind_btn = b; b.text = tr("SET_PRESS_KEY"))
@@ -65,7 +70,10 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _row(key: String) -> void:
-	grid.add_child(UIStyle.label(tr(key), 19, UIStyle.HUD_DIM))
+	var l := UIStyle.label(tr(key), 19, UIStyle.HUD_DIM)
+	l.custom_minimum_size = Vector2(300, 34)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	grid.add_child(l)
 
 func _toggle(key: String, sk: String) -> void:
 	_row(key)
@@ -82,6 +90,7 @@ func _slider(key: String, sk: String, mn: float, mx: float, step: float) -> void
 	s.value = float(Settings.get_v(sk))
 	s.custom_minimum_size = Vector2(360, 24)
 	var l := UIStyle.label("%.2f" % s.value, 16, UIStyle.HUD_TEXT)
+	l.custom_minimum_size = Vector2(60, 0)
 	s.value_changed.connect(func(val):
 		l.text = "%.2f" % val
 		Settings.set_v(sk, val))
@@ -91,6 +100,7 @@ func _slider(key: String, sk: String, mn: float, mx: float, step: float) -> void
 func _options(key: String, sk: String, opts: Array, fmt: Callable) -> void:
 	_row(key)
 	var ob := OptionButton.new()
+	ob.custom_minimum_size = Vector2(360, 34)
 	for i in opts.size():
 		ob.add_item(fmt.call(opts[i]), i)
 		if opts[i] == Settings.get_v(sk): ob.select(i)

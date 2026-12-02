@@ -31,7 +31,16 @@ static func label(text: String, size := 18, color := INK, bold := false) -> Labe
 	l.add_theme_font_override("font", font(bold))
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
+	# no wrapping by default: a wrapping label with no width collapses to one character per line
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	return l
+
+static func wlabel(text: String, size := 18, color := INK, bold := false, min_width := 0.0) -> Label:
+	## wrapping label - only for labels whose width comes from a container or min_width
+	var l := label(text, size, color, bold)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if min_width > 0:
+		l.custom_minimum_size.x = min_width
 	return l
 
 static func shadowed(l: Label) -> Label:

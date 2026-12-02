@@ -19,7 +19,7 @@ func open(b: ContainmentBox) -> void:
 	box = b
 	for c in list.get_children(): c.queue_free()
 	list.add_child(UIStyle.label(tr("LABEL_TITLE"), 22, UIStyle.INK, true))
-	list.add_child(UIStyle.label(tr("LABEL_HINT"), 16, Color(0.35, 0.32, 0.28)))
+	list.add_child(UIStyle.wlabel(tr("LABEL_HINT"), 16, Color(0.35, 0.32, 0.28), false, 480))
 	var opts: Array = Game.level.label_options() if Game.level.has_method("label_options") else []
 	for o in opts:
 		var bt := UIStyle.flat_button(tr(o), 20)
