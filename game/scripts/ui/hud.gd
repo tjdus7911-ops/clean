@@ -15,6 +15,9 @@ var toast: Label
 var viewfinder: Control
 var photo_thumb: TextureRect
 var root: Control
+var marker: Control
+var marker_label: Label
+var _marker_t := 0.0
 var _hidden_for_event := false
 var _sub_clock := 0.0
 
@@ -100,6 +103,16 @@ func _ready() -> void:
 	photo_thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	photo_thumb.modulate.a = 0
 	root.add_child(photo_thumb)
+	# objective marker (diamond over the target, arrow at the screen edge when off-screen)
+	marker = Control.new()
+	marker.set_anchors_preset(Control.PRESET_FULL_RECT)
+	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	marker.draw.connect(_draw_marker)
+	root.add_child(marker)
+	marker_label = UIStyle.shadowed(UIStyle.label("", 18, Color(1.0, 0.9, 0.55), true))
+	marker_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	marker_label.custom_minimum_size = Vector2(120, 0)
+	marker.add_child(marker_label)
 	# viewfinder
 	viewfinder = Control.new()
 	viewfinder.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -132,6 +145,8 @@ func _process(delta: float) -> void:
 	_refresh_tool()
 	crosshair.position = root.size / 2.0
 	crosshair.queue_redraw()
+	_marker_t += delta
+	marker.queue_redraw()
 	var vis := not _hidden_for_event and not Game.ui_blockers.has("notebook")
 	root.visible = vis
 
@@ -200,6 +215,66 @@ func _draw_viewfinder() -> void:
 		var dy := L if corner.y < s.y / 2 else -L
 		viewfinder.draw_line(corner, corner + Vector2(dx, 0), c, 2)
 		viewfinder.draw_line(corner, corner + Vector2(0, dy), c, 2)
+
+func _marker_target():
+	var mode := int(Settings.get_v("marker"))
+	if mode == 0 or Game.level == null or not Game.level.has_method("objective_target"):
+		return null
+	if mode == 1 and Quests.hint_stage < 1:
+		return null
+	var id := Quests.current()
+	if id == "":
+		return null
+	return Game.level.objective_target(id)
+
+func _draw_marker() -> void:
+	marker_label.text = ""
+	var p = Game.player
+	if p == null or not root.visible:
+		return
+	var tgt = _marker_target()
+	if tgt == null:
+		return
+	var cam: Camera3D = p.cam
+	var size := marker.size
+	var c := size / 2.0
+	var dist := cam.global_position.distance_to(tgt)
+	var col := Color(1.0, 0.86, 0.35, 0.9)
+	var behind := cam.is_position_behind(tgt)
+	var sp := cam.unproject_position(tgt)
+	if behind:
+		sp = c - (sp - c) * 10.0
+	var margin := 60.0
+	var on_screen := not behind and sp.x > margin and sp.x < size.x - margin and sp.y > margin and sp.y < size.y - margin
+	var pulse := 1.0 + 0.12 * sin(_marker_t * 4.0)
+	if on_screen:
+		if dist < 0.9:
+			return   # already there: the interaction prompt takes over
+		var k := size.y / 720.0
+		var r := 13.0 * k * pulse
+		var pts := PackedVector2Array([sp + Vector2(0, -r), sp + Vector2(r, 0), sp + Vector2(0, r), sp + Vector2(-r, 0), sp + Vector2(0, -r)])
+		marker.draw_colored_polygon(pts.slice(0, 4), Color(0, 0, 0, 0.35))
+		marker.draw_polyline(pts, Color(0, 0, 0, 0.7), 5.0 * k)
+		marker.draw_polyline(pts, col, 2.5 * k)
+		marker.draw_circle(sp, 3.0 * k, col)
+		# small downward tick so the diamond reads as "here"
+		marker.draw_line(sp + Vector2(0, r + 3 * k), sp + Vector2(0, r + 12 * k), col, 2.0 * k)
+		marker_label.text = "%dm" % int(round(dist)) if dist >= 1.5 else ""
+		marker_label.position = sp + Vector2(-60, -r - 30 * k)
+	else:
+		# arrow on an ellipse around the screen centre pointing toward the target
+		var d := (sp - c)
+		if d.length() < 1.0: d = Vector2(0, -1)
+		d = d.normalized()
+		var rad := Vector2(size.x * 0.5 - margin, size.y * 0.5 - margin)
+		var e := c + Vector2(d.x * rad.x, d.y * rad.y)
+		var n := d.orthogonal()
+		var a := 22.0 * (size.y / 720.0) * pulse
+		var tri := PackedVector2Array([e + d * a, e - d * a * 0.6 + n * a * 0.75, e - d * a * 0.6 - n * a * 0.75])
+		marker.draw_colored_polygon(tri, Color(col.r, col.g, col.b, 0.85))
+		marker.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
+		marker_label.text = "%dm" % int(round(dist))
+		marker_label.position = e - d * (a + 28.0) + Vector2(-60, -12)
 
 func hide_for_event(on: bool) -> void:
 	_hidden_for_event = on

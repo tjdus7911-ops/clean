@@ -22,6 +22,7 @@ var values := {
 	"language": "ko",
 	"invert_y": false,
 	"hints": true,
+	"marker": 2,             # objective marker: 0 off, 1 when stuck (after 45 s), 2 always
 }
 
 const DEFAULT_KEYS := {

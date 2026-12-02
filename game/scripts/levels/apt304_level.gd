@@ -806,3 +806,76 @@ func deserialize_extra(d: Dictionary) -> void:
 
 func _on_evidence(_e: Dictionary) -> void:
 	Quests.poke_hint_clock()
+
+# ------------------------------------------------------------------ objective marker
+## Points at where the CURRENT task is done. It never reveals the answer of the judgement:
+## for treatment/sealing it points at the object the player chose in the notebook.
+func _ipos(n: String):
+	var node := find_child(n, true, false)
+	return node.global_position if node else null
+
+func _least_clean(keys: Array, thresh: float):
+	var best: StainSurface = null
+	for k in keys:
+		if not stains.has(k): continue
+		var s: StainSurface = stains[k]
+		if s is WallpaperPanel and s.removed: continue
+		if not s.is_visible_in_tree() and not (s is BehindPanel): continue
+		if s.cleaned_ratio() < thresh and (best == null or s.cleaned_ratio() < best.cleaned_ratio()):
+			best = s
+	return best.dirtiest_point() if best else null
+
+func _chosen_item() -> Holdable:
+	var cause: String = Diagnosis.get_record(SITE).get("cause", "")
+	for it in [mirror, cassette, doll]:
+		if it.item_id == cause: return it
+	return null
+
+func objective_target(id: String):
+	match id:
+		"C1-01": return doors["front"].global_position + Vector3(0.45, 1.1, 0.0) if doors.has("front") else null
+		"C1-02": return _ipos("IP_ppe")
+		"C1-03":
+			if player.held != toolbag:
+				return toolbag.global_position + Vector3.UP * 0.35
+			return markers["toolbag"].global_position + Vector3.UP * 0.05
+		"C1-04", "C1-17":
+			var done: Dictionary = _before_zones if id == "C1-04" else _after_zones
+			var best = null
+			for z in ["wall", "floor", "master"]:
+				if done.has(z): continue
+				var p: Vector3 = markers["pz_" + z].global_position
+				if best == null or p.distance_to(player.global_position) < best.distance_to(player.global_position):
+					best = p
+			return best
+		"C1-05": return _least_clean(["STAIN_grime_living", "STAIN_grime_hall", "STAIN_grime_master"], 0.97)
+		"C1-06": return _least_clean(["STAIN_hand_wall", "WP_1", "WP_2"], 0.92)
+		"C1-07": return stains["STAIN_hand_wall"].center if _regrow_pending else null
+		"C1-08":
+			for k in ["WP_1", "WP_2"]:
+				var w: WallpaperPanel = stains[k]
+				if not w.removed: return w.uv_to_world(Vector2(0.5, max(0.03, w.peel)))
+		"C1-09":
+			for k in ["1", "2", "3"]:
+				if not traces[k].is_revealed: return traces[k].center + Vector3.UP * 0.05
+		"C1-10": return markers["hint_wardrobe"].global_position
+		"C1-11":
+			for it in [mirror, cassette, doll]:
+				if it.inspected.size() < 2: return it.to_global((it.get_meta("aabb") as AABB).get_center())
+		"C1-13":
+			var c := _chosen_item()
+			return c.to_global((c.get_meta("aabb") as AABB).get_center()) if c else null
+		"C1-13P": return markers["breaker"].global_position
+		"C1-14":
+			if box == null: return null
+			var c := _chosen_item()
+			if box.item == null and c and player.held != c:
+				return c.to_global((c.get_meta("aabb") as AABB).get_center())
+			return box.global_position + Vector3.UP * 0.3
+		"C1-15":
+			for k in ["wall", "master", "ward"]:
+				if _residual[k] < 0.0: return markers["rc_" + k].global_position
+		"C1-16":
+			var keys := ["STAIN_grime_living", "STAIN_grime_hall", "STAIN_grime_master", "STAIN_hand_wall", "BEHIND_1", "BEHIND_2", "CEILING"]
+			return _least_clean(keys, 0.9)
+	return null

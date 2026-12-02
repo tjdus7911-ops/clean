@@ -496,6 +496,10 @@ SET_KEYS,키 설정,Key bindings,キー設定
 SET_LANGUAGE,언어,Language,言語
 SET_LARGE,크게,Large,大
 SET_LOW,낮음,Low,低
+SET_MARKER,업무 위치 표시,Objective marker,業務位置マーカー
+SET_MARKER_ALWAYS,항상,Always,常に
+SET_MARKER_OFF,끄기,Off,オフ
+SET_MARKER_STUCK,막혔을 때만 (45초),Only when stuck (45 s),詰まった時のみ（45秒）
 SET_MEDIUM,중간,Medium,中
 SET_PRESS_KEY,키를 누르세요…,Press a key…,キーを押してください…
 SET_QUALITY,그래픽 품질,Graphics quality,グラフィック品質

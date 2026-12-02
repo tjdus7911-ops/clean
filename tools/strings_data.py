@@ -51,6 +51,8 @@ for k, ko, en, ja in [
     ("SET_VOL_AMB", "환경음 음량", "Ambience volume", "環境音音量"), ("SET_SUB_SIZE", "자막 크기", "Subtitle size", "字幕サイズ"),
     ("SET_SMALL", "작게", "Small", "小"), ("SET_LARGE", "크게", "Large", "大"), ("SET_SHAKE", "화면 흔들림", "Camera bob/shake", "画面の揺れ"),
     ("SET_REDUCE_FLICKER", "깜빡임 효과 완화", "Reduce flicker", "点滅を軽減"), ("SET_HINTS", "단계별 힌트", "Progressive hints", "段階ヒント"),
+    ("SET_MARKER", "업무 위치 표시", "Objective marker", "業務位置マーカー"), ("SET_MARKER_ALWAYS", "항상", "Always", "常に"),
+    ("SET_MARKER_STUCK", "막혔을 때만 (45초)", "Only when stuck (45 s)", "詰まった時のみ（45秒）"), ("SET_MARKER_OFF", "끄기", "Off", "オフ"),
     ("SET_LANGUAGE", "언어", "Language", "言語"), ("SET_KEYS", "키 설정", "Key bindings", "キー設定"),
     ("SET_PRESS_KEY", "키를 누르세요…", "Press a key…", "キーを押してください…")]:
     t(k, ko, en, ja)

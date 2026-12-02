@@ -16,6 +16,7 @@ func _ready() -> void:
 		var kv = a.split("=", true, 1)
 		args[kv[0]] = kv[1] if kv.size() > 1 else "1"
 	Game.autotest = true
+	_probe_markers()
 	Settings.values["quality"] = 0
 	Settings.values["language"] = args.get("lang", "ko")
 	Settings.apply()
@@ -46,6 +47,21 @@ func _ready() -> void:
 		"saveload":
 			_fresh("ch1")
 			await run_saveload()
+		"markers":
+			Game.new_game()
+			await wait_level("office")
+			Settings.values["marker"] = 2
+			await shot("m_p01_on_screen")
+			P().set_view(P().rotation_degrees.y + 150.0)
+			await wait(0.3)
+			await shot("m_p01_off_screen")
+			check("marker target exists for P01", LV().objective_target("P01") != null)
+			_fresh("ch1")
+			await wait_level("apt304")
+			P().look_at_point(Vector3(-4, 1.2, 1.2))
+			await wait(0.5)
+			await shot("m_c101_door")
+			check("marker target exists for C1-01", LV().objective_target("C1-01") != null)
 		"tour":
 			_fresh("ch1")
 			await run_tour()
@@ -909,3 +925,22 @@ func finish() -> void:
 	f.store_string(JSON.stringify(out, "  "))
 	f.close()
 	get_tree().quit(0 if ok == checks.size() else 1)
+
+
+# Every frame, ask the level for the current objective's marker target so a broken
+# objective_target() branch shows up as a script error in every scenario.
+var marker_log := {}
+func _probe_markers() -> void:
+	while true:
+		await get_tree().process_frame
+		var lv = Game.level
+		var q := Quests.current()
+		if lv and lv.has_method("objective_target") and q != "" and lv.get("level_ready"):
+			var t = lv.objective_target(q)
+			if not marker_log.has(q):
+				marker_log[q] = 0
+			if t != null:
+				marker_log[q] += 1
+				if not marker_log.has(q + "_logged"):
+					marker_log[q + "_logged"] = true
+					print("[marker] %s -> %s" % [q, str(t)])

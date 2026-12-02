@@ -227,6 +227,22 @@ func dirt_ratio() -> float:
 func cleaned_ratio() -> float:
 	return 1.0 - dirt_ratio()
 
+func dirtiest_point() -> Vector3:
+	## centre of the 8x8 cell with the most dirt left (objective marker: "the rest is here")
+	var best := -1.0
+	var bc := Vector2(0.5, 0.5)
+	var gx := 8; var gy := 8
+	for cy in gy:
+		for cx in gx:
+			var sum := 0.0
+			for y in range(cy * mh / gy, (cy + 1) * mh / gy, 2):
+				for x in range(cx * mw / gx, (cx + 1) * mw / gx, 2):
+					sum += weights[y * mw + x] * mask.get_pixel(x, y).r
+			if sum > best:
+				best = sum
+				bc = Vector2((cx + 0.5) / gx, (cy + 0.5) / gy)
+	return uv_to_world(bc)
+
 func dirt_at(p: Vector3, radius := 0.15) -> float:
 	var uv = world_to_uv(p)
 	if uv == null: return 0.0

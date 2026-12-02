@@ -43,6 +43,7 @@ func _ready() -> void:
 	_slider("SET_SHAKE", "screen_shake", 0.0, 1.0, 0.1)
 	_toggle("SET_REDUCE_FLICKER", "reduce_flicker")
 	_toggle("SET_HINTS", "hints")
+	_options("SET_MARKER", "marker", [2, 1, 0], func(q): return tr(["SET_MARKER_OFF", "SET_MARKER_STUCK", "SET_MARKER_ALWAYS"][q]))
 	_options("SET_LANGUAGE", "language", ["ko", "en", "ja"], func(l): return {"ko": "한국어", "en": "English", "ja": "日本語"}[l])
 	v.add_child(UIStyle.label(tr("SET_KEYS"), 24, UIStyle.HUD_TEXT, true))
 	var kg := GridContainer.new(); kg.columns = 2

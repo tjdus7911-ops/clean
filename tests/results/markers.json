@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "marker target exists for P01",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "marker target exists for C1-01",
+      "ok": true
+    }
+  ],
+  "log": [
+    "[  48.3] screenshot m_p01_on_screen",
+    "[  52.1] screenshot m_p01_off_screen",
+    "[  52.1] PASS marker target exists for P01",
+    "[  82.7] screenshot m_c101_door",
+    "[  82.7] PASS marker target exists for C1-01",
+    "[  82.7] RESULT 2 / 2 checks passed"
+  ],
+  "passed": 2,
+  "scenario": "markers",
+  "seconds": 82.735,
+  "total": 2
+}

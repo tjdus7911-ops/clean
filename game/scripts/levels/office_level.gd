@@ -223,3 +223,26 @@ func deserialize_extra(d: Dictionary) -> void:
 	if Game.flag("has_notebook"):
 		var n := get_node_or_null("DeskNotebook")
 		if n: n.queue_free()
+
+# ------------------------------------------------------------------ objective marker
+func _ip(n: String):
+	var node := find_child(n, true, false)
+	return node.global_position if node else null
+
+func objective_target(id: String):
+	match id:
+		"P01": return kang.global_position + Vector3.UP * 1.75
+		"P02": return _ip("IP_notebook")
+		"P03": return _ip("IP_request")
+		"P04": return _ip("IP_locker") if not Game.flag("ppe_taken") else _ip("IP_toolbag")
+		"P05":
+			var s: StainSurface = stains["STAIN_coffee_practice"]
+			return s.dirtiest_point() if s.cleaned_ratio() > 0.3 else s.center
+		"P06": return traces["practice"].center
+		"P07": return items["sample_jar"].global_position + Vector3.UP * 0.1
+		"P08":
+			if practice_box.item == null and player.held != items["practice_mug"]:
+				return items["practice_mug"].global_position + Vector3.UP * 0.1
+			return practice_box.global_position + Vector3.UP * 0.3
+		"P09": return _ip("IP_exit")
+	return null
