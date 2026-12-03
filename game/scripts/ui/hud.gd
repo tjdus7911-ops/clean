@@ -11,6 +11,9 @@ var tool_label: Label
 var tool_status: Label
 var subtitle: Label
 var subtitle_bg: PanelContainer
+var sub_strip: CenterContainer
+var guide_hint: Label
+var _tools_seen := 0
 var toast: Label
 var viewfinder: Control
 var photo_thumb: TextureRect
@@ -76,16 +79,25 @@ func _ready() -> void:
 	var sb := StyleBoxFlat.new(); sb.bg_color = Color(0, 0, 0, 0.55)
 	sb.content_margin_left = 16; sb.content_margin_right = 16; sb.content_margin_top = 8; sb.content_margin_bottom = 8
 	subtitle_bg.add_theme_stylebox_override("panel", sb)
-	subtitle_bg.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	subtitle_bg.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	subtitle_bg.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	subtitle_bg.position = Vector2(-600, -150)
-	subtitle_bg.custom_minimum_size = Vector2(1200, 0)
+	# a full-width strip anchored to the bottom; the CenterContainer keeps the box centred
+	# horizontally whatever the window aspect, and the box shrinks to the line's width
+	sub_strip = CenterContainer.new()
+	sub_strip.anchor_left = 0.0; sub_strip.anchor_right = 1.0
+	sub_strip.anchor_top = 1.0; sub_strip.anchor_bottom = 1.0
+	sub_strip.offset_top = -210; sub_strip.offset_bottom = -120
+	sub_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(sub_strip)
 	subtitle_bg.visible = false
-	root.add_child(subtitle_bg)
-	subtitle = UIStyle.wlabel("", 24, Color(0.95, 0.94, 0.9))
+	subtitle_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sub_strip.add_child(subtitle_bg)
+	subtitle = UIStyle.label("", 24, Color(0.95, 0.94, 0.9))
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	subtitle_bg.add_child(subtitle)
+	# controls-guide hint (bottom-left)
+	guide_hint = UIStyle.shadowed(UIStyle.label("", 15, UIStyle.HUD_DIM))
+	guide_hint.anchor_top = 1.0; guide_hint.anchor_bottom = 1.0
+	guide_hint.offset_left = 42; guide_hint.offset_top = -64
+	root.add_child(guide_hint)
 	# toast (top-right)
 	toast = UIStyle.shadowed(UIStyle.wlabel("", 17, UIStyle.HUD_TEXT))
 	toast.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -146,6 +158,14 @@ func _process(delta: float) -> void:
 	crosshair.position = root.size / 2.0
 	crosshair.queue_redraw()
 	_marker_t += delta
+	var g = get_tree().get_first_node_in_group("controls_guide")
+	guide_hint.text = tr("GUIDE_HINT") % Settings.key_name("help")
+	guide_hint.visible = not (g and g.is_open())
+	var p = Game.player
+	if p and p.tool_order.size() > 0 and _tools_seen == 0 and not Game.autotest:
+		show_toast(tr("GUIDE_TOAST_TOOLS") % Settings.key_name("help"), 5.0)
+	if p:
+		_tools_seen = p.tool_order.size()
 	marker.queue_redraw()
 	var vis := not _hidden_for_event and not Game.ui_blockers.has("notebook")
 	root.visible = vis
@@ -181,9 +201,19 @@ func _refresh_tool() -> void:
 		tool_label.text = ""
 		tool_status.text = ""
 
+const SUB_MAX_W := 1100.0
+
 func _on_line(speaker: String, text: String, _dur: float) -> void:
 	subtitle_bg.visible = true
-	subtitle.text = ("%s: %s" % [speaker, text]) if speaker != "" else text
+	var line := ("%s: %s" % [speaker, text]) if speaker != "" else text
+	# width = the text's own width, capped; long lines wrap inside the cap
+	var f := subtitle.get_theme_font("font")
+	var fs := subtitle.get_theme_font_size("font_size")
+	var w := f.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 6.0
+	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if w > SUB_MAX_W else TextServer.AUTOWRAP_OFF
+	subtitle.custom_minimum_size = Vector2(min(w, SUB_MAX_W), 0)
+	subtitle.text = line
+	subtitle_bg.reset_size()
 
 func show_toast(text: String, t := 3.0) -> void:
 	toast.text = text
@@ -232,6 +262,9 @@ func _draw_marker() -> void:
 	var p = Game.player
 	if p == null or not root.visible:
 		return
+	var guide = get_tree().get_first_node_in_group("controls_guide")
+	if p.input_locked or (guide and guide.is_open()):
+		return   # conversation / guide open: no marker
 	var tgt = _marker_target()
 	if tgt == null:
 		return

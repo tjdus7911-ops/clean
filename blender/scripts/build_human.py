@@ -566,6 +566,40 @@ def anim_human(rig, _unused=None):
         p["head"] = (0, -20 * k, 0)
         key_pose(rig, f, p)
     push_nla(rig, act)
+    anim_sit(rig, base)
+
+def sit_base(base):
+    """Seated on an office chair: thighs horizontal, shins vertical, forearms resting on the desk.
+    The pelvis drop is done in-game (NPC.seated offsets the model), so only rotations here."""
+    p = dict(base)
+    for sd in "LR":
+        spread = 4 if sd == "L" else -4
+        p[f"upperleg01.{sd}"] = (spread, 0, 88)
+        p[f"lowerleg01.{sd}"] = (0, 0, -86)
+        p[f"foot.{sd}"] = (0, 0, 4)
+    p["spine03"] = (0, 0, -4); p["spine05"] = (0, 0, -2)
+    p["upperarm01.L"] = arm("L", 70, -14); p["upperarm01.R"] = arm("R", 70, -14)
+    p["lowerarm01.L"] = (0, -8, -40); p["lowerarm01.R"] = (0, 8, -40)
+    return p
+
+def anim_sit(rig, base):
+    act = new_action(rig, "SitIdle")
+    for f, br in ((1, 0.0), (55, 1.0), (110, 0.0)):
+        p = sit_base(base)
+        p["spine05"] = (0, 0, -2 + br * 0.8)
+        p["neck01"] = (0, br * 2.0, -2 - br * 1.0); p["head"] = (br * 1.0, -br * 3.0, -3)
+        key_pose(rig, f, p)
+    push_nla(rig, act)
+    act = new_action(rig, "SitTalk")
+    for f, k, nod in ((1, 0, 0), (18, 1, 1), (36, 0.6, -0.5), (54, 1, 1), (72, 0.4, 0), (90, 0, 0)):
+        p = sit_base(base)
+        p["upperarm01.R"] = arm("R", 64 - 8 * k, -16 - 8 * k)
+        p["lowerarm01.R"] = (0, 8 + 20 * k, -40 - 22 * k)
+        p["head"] = (0, 4 * k, -3 - 4 * nod)
+        p["neck01"] = (0, 2 * k, -2 - 2 * nod)
+        p["spine03"] = (0, -3 * k, -4 - 1.5 * k)
+        key_pose(rig, f, p)
+    push_nla(rig, act)
 
 def anim_entity(rig, _unused=None):
     """Poses are authored standing; in-game the node is rotated so the belly faces the surface

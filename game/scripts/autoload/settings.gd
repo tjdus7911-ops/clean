@@ -29,7 +29,7 @@ const DEFAULT_KEYS := {
 	"move_forward": [KEY_W], "move_back": [KEY_S], "move_left": [KEY_A], "move_right": [KEY_D],
 	"sprint": [KEY_SHIFT], "crouch": [KEY_CTRL], "interact": [KEY_E], "rotate_item": [KEY_R],
 	"drop_item": [KEY_G], "flashlight": [KEY_F], "notebook": [KEY_TAB], "camera_tool": [KEY_C],
-	"phone": [KEY_M], "pause": [KEY_ESCAPE],
+	"phone": [KEY_M], "pause": [KEY_ESCAPE], "help": [KEY_H],
 	"tool_1": [KEY_1], "tool_2": [KEY_2], "tool_3": [KEY_3], "tool_4": [KEY_4], "tool_5": [KEY_5],
 	"tool_6": [KEY_6], "tool_7": [KEY_7], "tool_8": [KEY_8], "holster": [KEY_Q],
 }

@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from strings_data import S
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 used = set()
-NOT_KEYS = {"LMB", "RMB", "STOP", "PLAY", "SAVED", "SFX", "LED", "CEILING", "WP_1", "WP_2", "BEHIND_1", "BEHIND_2", "P01", "P02", "P03",
+NOT_KEYS = {"BUCKET", "LMBH", "MOUSE", "RMBH", "LMB", "RMB", "STOP", "PLAY", "SAVED", "SFX", "LED", "CEILING", "WP_1", "WP_2", "BEHIND_1", "BEHIND_2", "P01", "P02", "P03",
             "P04", "P05", "P06", "P07", "P08", "P09", "C1_NOTEBOOK_HINT", "TRACES"}
 for dp, dn, fn in os.walk(os.path.join(ROOT, "game", "scripts")):
     for f in fn:

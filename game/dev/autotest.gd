@@ -62,6 +62,37 @@ func _ready() -> void:
 			await wait(0.5)
 			await shot("m_c101_door")
 			check("marker target exists for C1-01", LV().objective_target("C1-01") != null)
+		"ui":
+			Game.new_game()
+			await wait_level("office")
+			await wait(0.6)
+			await shot("u_office_start")
+			var kg = LV().kang
+			check("kang seated", kg.seated and kg.anim.current_animation == "SitIdle")
+			teleport(kg.global_position + Vector3(-0.9, 0.05, 2.3), kg.head_position())
+			await wait(0.4)
+			await shot("u_kang_seated")
+			await interact_at(kg.global_position + Vector3.UP * 1.0, kg.global_position + Vector3(0.0, 0.05, 1.55))
+			await wait(1.2)
+			await shot("u_kang_talk_subtitle")
+			check("kang talks seated", kg.anim.current_animation == "SitTalk")
+			for i in 600:
+				if not Dialogue.is_busy() and not P().input_locked: break
+				await frames(1)
+			await key(KEY_H)
+			await wait(0.5)
+			await shot("u_guide_empty")
+			var g = get_tree().get_first_node_in_group("controls_guide")
+			check("guide opens with H", g.is_open())
+			LV().give_all_tools()
+			Game.set_flag("bag_deployed")
+			await tool(KEY_1)
+			await wait(0.8)
+			await shot("u_guide_rag")
+			check("guide follows tool", P().current_tool != null and P().current_tool.tool_id == "rag" and g._sig.contains("|rag|"), str(P().current_tool))
+			await key(KEY_H)
+			await wait(0.2)
+			check("guide closes with H", not g.is_open())
 		"tour":
 			_fresh("ch1")
 			await run_tour()
@@ -307,7 +338,7 @@ func run_prologue() -> void:
 	await shot("p00_office_start")
 	var lv = LV()
 	var kang: Node3D = lv.kang
-	await interact_at(kang.global_position + Vector3.UP * 1.5, kang.global_position + Vector3(0.0, 0.05, 1.3))
+	await interact_at(kang.global_position + Vector3.UP * 1.0, kang.global_position + Vector3(0.0, 0.05, 1.55))
 	await shot("p01_talk_kang")
 	for i in 400:
 		if not Dialogue.is_busy() and not P().input_locked: break

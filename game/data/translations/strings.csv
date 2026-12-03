@@ -137,6 +137,33 @@ EV_UV_MIRROR,UV 흔적이 거울 뒷면에서 시작됨,The UV trail starts at t
 EV_UV_TRACE,UV 흔적: %s,UV trace: %s,UV痕跡: %s
 EV_UV_WARDROBE,UV 흔적이 장롱 가운데 문 안쪽으로 들어감,UV trail goes inside the wardrobe's centre doors,UV痕跡がタンス中央の扉の内側へ入る
 EV_WRONG_REACTION,"%s에 %s 사용 → 조명 깜빡임, 손자국 증가","%s treated with %s → lights flickered, more handprints",%s に %s を使用 → 照明点滅、手形増加
+GUIDE_BAG_PACKED,장비는 가방 안에 있다. 현장에서 장비 가방을 내려놓아야 꺼낼 수 있다.,Tools are packed. Put the tool bag down on site to take them out.,装備はバッグの中。現場で道具バッグを置くと取り出せる。
+GUIDE_BASIC,기본 조작,Basics,基本操作
+GUIDE_BUCKET,양동이 앞,at bucket,バケツで
+GUIDE_CLOSE,[%s] 닫기,[%s] Close,[%s] 閉じる
+GUIDE_EMPTY_HANDS,"빈손. 물건을 바라보고 상호작용 키로 집거나, 숫자키로 장비를 꺼낸다.","Empty hands. Look at an object and press Interact to pick it up, or press a number key for a tool.",手ぶら。物を見て調べるキーで持つか、数字キーで装備を出す。
+GUIDE_HINT,[%s] 조작 가이드,[%s] Controls,[%s] 操作ガイド
+GUIDE_INTERACT,상호작용 · 집기 · 문 열기,Interact · pick up · open,調べる・持つ・開ける
+GUIDE_LOOK,둘러보기,Look around,見回す
+GUIDE_MOUSE,마우스,Mouse,マウス
+GUIDE_MOVE,이동,Move,移動
+GUIDE_NEXT_TOOL,장비 바꾸기,Switch tool,装備切替
+GUIDE_NOW,지금 손에 든 것,In your hand now,今手に持っているもの
+GUIDE_NO_TOOLS,아직 장비가 없다. 장비 가방을 챙기면 여기에 나온다.,No tools yet. They appear here once you pick up the tool bag.,まだ装備がない。道具バッグを持つとここに表示される。
+GUIDE_TITLE,조작 가이드,CONTROLS,操作ガイド
+GUIDE_TOAST_TOOLS,장비 사용법은 [%s] 조작 가이드에서 볼 수 있다,Press [%s] to see how to use your tools,装備の使い方は [%s] 操作ガイドで確認できる
+GUIDE_TOOLS,장비 꺼내기,Tools,装備を出す
+GUIDE_WHEEL,휠,Wheel,ホイール
+GUIDE_analyzer,LMBH|대상에 대고 시료 채취 (게이지가 찰 때까지),LMBH|Hold against a target to take a sample (until the gauge fills),LMBH|対象に当てて試料採取（ゲージが満ちるまで）
+GUIDE_camera,LMB|사진 촬영 (증거로 저장);KEY:camera_tool|카메라 꺼내기 / 넣기,LMB|Take a photo (saved as evidence);KEY:camera_tool|Take out / put away the camera,LMB|写真撮影（証拠として保存）;KEY:camera_tool|カメラを出す／しまう
+GUIDE_held,RMBH+MOUSE|자세히 보기 (돌려 보기);KEY:rotate_item|누른 채 마우스로 방향 돌리기;KEY:drop_item|바라보는 곳에 내려놓기,RMBH+MOUSE|Inspect closely (turn it);KEY:rotate_item|Hold and move the mouse to rotate;KEY:drop_item|Put it down where you look,RMBH+MOUSE|よく見る（回して見る）;KEY:rotate_item|押しながらマウスで回転;KEY:drop_item|見ている所に置く
+GUIDE_mop,LMBH+MOUSE|바닥을 보고 밀어서 닦기;LMB@BUCKET|양동이를 보고 눌러 밀대 헹구기,LMBH+MOUSE|Look at the floor and push to mop;LMB@BUCKET|Rinse the mop while looking at the bucket,LMBH+MOUSE|床を見て押して拭く;LMB@BUCKET|バケツを見てモップをすすぐ
+GUIDE_rag,LMBH+MOUSE|얼룩 위에서 문질러 닦기;LMB@BUCKET|양동이를 보고 눌러 걸레 헹구기,LMBH+MOUSE|Scrub over a stain;LMB@BUCKET|Rinse the rag while looking at the bucket,LMBH+MOUSE|汚れの上でこすって拭く;LMB@BUCKET|バケツを見て雑巾をすすぐ
+GUIDE_recorder,LMB|녹음 시작 / 정지;RMB|마지막 녹음 재생,LMB|Start / stop recording;RMB|Play back the last clip,LMB|録音開始／停止;RMB|最後の録音を再生
+GUIDE_scraper,LMBH+MOUSE|벽지 가장자리를 보고 잡아당겨 뜯기,LMBH+MOUSE|Look at a wallpaper edge and drag to peel,LMBH+MOUSE|壁紙の端を見て引っ張って剥がす
+GUIDE_spray,LMBH|누르는 동안 분사;RMB|약품 바꾸기 (2종 이상일 때),LMBH|Spray while held;RMB|Switch liquid (when you have 2+),LMBH|押している間噴射;RMB|薬剤を切り替える（2種以上）
+GUIDE_thermo,LMBH|대상을 겨누고 측정 (수치가 멈출 때까지);RMB|측정 중 수치가 안정되면 기록,LMBH|Aim at a target and measure until it settles;RMB|Record the reading once it is steady,LMBH|対象に向けて測定（数値が止まるまで）;RMB|数値が安定したら記録
+GUIDE_uv,LMB|UV 라이트 켜기 / 끄기;MOUSE|비춘 곳에 숨은 흔적이 드러난다,LMB|UV light on / off;MOUSE|Hidden traces show where you shine it,LMB|UVライト オン／オフ;MOUSE|照らした所に隠れた痕跡が浮かぶ
 HUD_CURRENT_TASK,현재 업무,CURRENT TASK,現在の業務
 HUD_MOP,밀대 오염 %d%%,Mop dirt %d%%,モップの汚れ %d%%
 HUD_OFF,꺼짐,Off,オフ
@@ -241,6 +268,7 @@ KEY_CAMERA_TOOL,카메라,Camera,カメラ
 KEY_CROUCH,앉기,Crouch,しゃがむ
 KEY_DROP_ITEM,내려놓기,Put down,置く
 KEY_FLASHLIGHT,손전등,Flashlight,懐中電灯
+KEY_HELP,조작 가이드,Controls guide,操作ガイド
 KEY_HOLSTER,장비 넣기,Holster tool,装備をしまう
 KEY_INTERACT,상호작용,Interact,調べる
 KEY_MOVE_BACK,뒤로,Back,後退
@@ -299,6 +327,10 @@ MENU_NEW,새 게임,New Game,ニューゲーム
 MENU_QUIT,종료,Quit,終了
 MENU_SETTINGS,설정,Settings,設定
 MENU_SUBTITLE,비정상 현장 전문 특수청소 — 새벽환경,Abnormal-site special cleaning — Saebyeok Environment,異常現場専門の特殊清掃 — セビョク環境
+MOUSE_LMB,좌클릭,LMB,左クリック
+MOUSE_LMB_HOLD,좌클릭 누른 채,Hold LMB,左クリック長押し
+MOUSE_RMB,우클릭,RMB,右クリック
+MOUSE_RMB_HOLD,우클릭 누른 채,Hold RMB,右クリック長押し
 MSG_DARK_FLASHLIGHT,F — 손전등,F — flashlight,F — 懐中電灯
 MSG_FIND_BREAKER,현관 두꺼비집을 확인하자.,Check the fuse box by the entrance.,玄関のブレーカーを確認しよう。
 MSG_FINISH_PRACTICE,실습을 마치고 출발하자.,Finish the training first.,実習を終えてから出発しよう。
@@ -338,6 +370,7 @@ The boss just says it's ""a new one"".","304号室は2回目だ。前回も鏡�
 確かに封印して会社に渡したのに、なぜ同じ家からまた依頼が来る？
 代表は「新しく出たやつだ」としか言わない。"
 NOTE_CH1_TITLE,작은방 책상 서랍 — 찢긴 업무수첩 (김민재),Small-room desk drawer — torn notebook page (Kim Minjae),小部屋の机の引き出し — 破れた業務手帳（キム・ミンジェ）
+PAUSE_GUIDE,조작 가이드,Controls,操作ガイド
 PAUSE_LOAD,마지막 체크포인트 불러오기,Load last checkpoint,最後のチェックポイントをロード
 PAUSE_MAIN,메인 메뉴,Main menu,メインメニュー
 PAUSE_RESUME,계속하기,Resume,再開

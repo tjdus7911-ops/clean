@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "kang seated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kang talks seated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "guide opens with H",
+      "ok": true
+    },
+    {
+      "detail": "@Node3D@192:<Node3D#600506895267>",
+      "name": "guide follows tool",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "guide closes with H",
+      "ok": true
+    }
+  ],
+  "log": [
+    "[  66.4] screenshot u_office_start",
+    "[  66.4] PASS kang seated",
+    "[  76.7] screenshot u_kang_seated",
+    "[  78.0]   interact focus='[E] 대표와 대화' hit=@StaticBody3D@94/office at (1.802251, 1.139083, -6.389999) (player (1.80001, 0.000065, -5.169059))",
+    "[ 102.9] screenshot u_kang_talk_subtitle",
+    "[ 102.9] PASS kang talks seated",
+    "[ 162.5] screenshot u_guide_empty",
+    "[ 162.5] PASS guide opens with H",
+    "[ 185.1] screenshot u_guide_rag",
+    "[ 185.1] PASS guide follows tool  @Node3D@192:<Node3D#600506895267>",
+    "[ 188.5] PASS guide closes with H",
+    "[ 188.5] RESULT 5 / 5 checks passed"
+  ],
+  "passed": 5,
+  "scenario": "ui",
+  "seconds": 188.522,
+  "total": 5
+}

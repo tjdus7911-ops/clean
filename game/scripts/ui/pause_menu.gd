@@ -18,7 +18,7 @@ func _ready() -> void:
 	box.add_theme_constant_override("separation", 10)
 	root.add_child(box)
 	box.add_child(UIStyle.label(tr("PAUSE_TITLE"), 34, UIStyle.HUD_TEXT, true))
-	for item in [["PAUSE_RESUME", resume], ["MENU_SETTINGS", _settings], ["PAUSE_LOAD", _load], ["PAUSE_MAIN", _main]]:
+	for item in [["PAUSE_RESUME", resume], ["PAUSE_GUIDE", _guide], ["MENU_SETTINGS", _settings], ["PAUSE_LOAD", _load], ["PAUSE_MAIN", _main]]:
 		var b := UIStyle.flat_button(tr(item[0]), 24, UIStyle.HUD_TEXT)
 		b.pressed.connect(item[1])
 		box.add_child(b)
@@ -47,6 +47,10 @@ func resume() -> void:
 	Game.block_input("pause", false)
 	if not Game.autotest:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _guide() -> void:
+	var g = get_tree().get_first_node_in_group("controls_guide")
+	if g: g.toggle()
 
 func _settings() -> void:
 	box.visible = false

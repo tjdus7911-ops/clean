@@ -297,6 +297,7 @@ func _setup_ui() -> void:
 	notebook = load("res://scripts/ui/notebook.gd").new()
 	add_child(notebook)
 	add_child(load("res://scripts/ui/pause_menu.gd").new())
+	add_child(load("res://scripts/ui/controls_guide.gd").new())
 	add_child(load("res://scripts/ui/label_dialog.gd").new())
 
 func give_all_tools(list := ["rag", "mop", "spray", "uv", "thermo", "analyzer", "scraper", "recorder", "camera"]) -> void:

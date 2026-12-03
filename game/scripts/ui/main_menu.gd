@@ -74,7 +74,7 @@ func _ready() -> void:
 	_add("MENU_CREDITS", _credits)
 	_add("MENU_QUIT", func(): get_tree().quit())
 	var sp := Control.new(); sp.size_flags_vertical = Control.SIZE_EXPAND_FILL; menu_root.add_child(sp)
-	var ver := UIStyle.label("build v4", 14, Color(0.45, 0.44, 0.42))
+	var ver := UIStyle.label("build v5", 14, Color(0.45, 0.44, 0.42))
 	menu_root.add_child(ver)
 	panel = Control.new(); panel.anchor_right = 1.0; panel.anchor_bottom = 1.0; panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(panel)

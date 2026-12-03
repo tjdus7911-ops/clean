@@ -49,7 +49,7 @@ func _ready() -> void:
 	var kg := GridContainer.new(); kg.columns = 2
 	kg.add_theme_constant_override("h_separation", 40)
 	v.add_child(kg)
-	for a in ["move_forward", "move_back", "move_left", "move_right", "sprint", "crouch", "interact", "rotate_item", "drop_item", "flashlight", "notebook", "camera_tool", "holster"]:
+	for a in ["move_forward", "move_back", "move_left", "move_right", "sprint", "crouch", "interact", "rotate_item", "drop_item", "flashlight", "notebook", "camera_tool", "holster", "help"]:
 		var kl := UIStyle.label(tr("KEY_" + a.to_upper()), 18, UIStyle.HUD_DIM)
 		kl.custom_minimum_size = Vector2(300, 30)
 		kg.add_child(kl)

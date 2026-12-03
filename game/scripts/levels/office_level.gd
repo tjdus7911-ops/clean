@@ -3,6 +3,7 @@ extends LevelBase
 ## talk to the CEO, take the notebook and request, PPE + tool bag, and one hands-on drill per tool.
 
 var kang: NPC
+const KANG_SEAT := Vector3(1.8, 0.0, -6.74)
 var bucket: Bucket
 var practice_box: ContainmentBox
 var _talked := false
@@ -28,10 +29,11 @@ func setup_level() -> void:
 	kang = NPC.new("res://assets/characters/kang_taesik.glb")
 	kang.name = "Kang"
 	add_child(kang)
-	var km: Node3D = markers["npc_kang"]
-	kang.global_position = km.global_position
-	kang.rotation.y = deg_to_rad(-150.0 + 180.0)
-	var tp := InteractPoint.make(self, km.global_position + Vector3.UP * 0.9, Vector3(0.6, 1.8, 0.6), "", _talk)
+	# the boss sits in his chair behind the CEO desk, facing the room
+	kang.global_position = KANG_SEAT
+	kang.rotation.y = 0.0
+	kang.sit()
+	var tp := InteractPoint.make(self, KANG_SEAT + Vector3(0, 0.95, 0.05), Vector3(0.7, 0.9, 0.6), "", _talk)
 	tp.prompt_fn = func(): return tr("PROMPT_TALK_KANG") if not _dlg_busy else ""
 	# notebook + request document on the staff desk
 	var nb = load("res://assets/models/props/notebook.glb").instantiate()
@@ -135,7 +137,7 @@ func _talk(_p) -> void:
 	_dlg_busy = true
 	kang.talk(true)
 	player.input_locked = true
-	player.look_at_point(kang.global_position + Vector3.UP * 1.55)
+	player.look_at_point(kang.head_position())
 	if not _talked:
 		Dialogue.sequence("intro", [["SPK_KANG", "DLG_P_1"], ["SPK_KANG", "DLG_P_2"], ["SPK_KANG", "DLG_P_3"], ["SPK_KANG", "DLG_P_4"],
 			["SPK_KANG", "DLG_P_5"], ["SPK_HYUNWOO", "DLG_P_6"], ["SPK_KANG", "DLG_P_7"], ["SPK_KANG", "DLG_P_8"]])
@@ -231,7 +233,7 @@ func _ip(n: String):
 
 func objective_target(id: String):
 	match id:
-		"P01": return kang.global_position + Vector3.UP * 1.75
+		"P01": return kang.head_position() + Vector3.UP * 0.3
 		"P02": return _ip("IP_notebook")
 		"P03": return _ip("IP_request")
 		"P04": return _ip("IP_locker") if not Game.flag("ppe_taken") else _ip("IP_toolbag")
