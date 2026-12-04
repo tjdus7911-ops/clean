@@ -345,6 +345,7 @@ MSG_RESIDUAL_FAIL,잔류 반응이 기준치를 넘는다. 봉인한 물건과 �
 MSG_THERMO_HOLD,측정을 유지한 채 우클릭으로 기록한다.,"Keep measuring, then right-click to log.",測定を続けたまま右クリックで記録。
 MSG_TOOL_IN_BAG,장비는 도구 가방 안에 있다. 가방을 먼저 내려놓자.,The tools are in the bag. Set it down first.,装備はバッグの中だ。先にバッグを置こう。
 NB_BRAND,새벽환경 / 내부 열람용,SAEBYEOK ENVIRONMENT / INTERNAL,セビョク環境 / 社内閲覧用
+NB_CLOSE,수첩 닫기,Close,手帳を閉じる
 NB_CLOSE_HINT,Tab / Esc 닫기,Tab / Esc to close,Tab / Esc で閉じる
 NB_DONE_COUNT,완료 %d / %d,Done %d / %d,完了 %d / %d
 NB_MEMO,작업 메모:,Work memo:,作業メモ:

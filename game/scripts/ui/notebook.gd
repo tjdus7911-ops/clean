@@ -22,6 +22,8 @@ func _ready() -> void:
 	dim.color = Color(0, 0, 0, 0.45)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dim.visible = false
+	# clicking outside the notebook closes it
+	dim.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and not zoom.visible: close())
 	add_child(dim)
 	book = PanelContainer.new()
 	book.add_theme_stylebox_override("panel", UIStyle.paper_box())
@@ -48,7 +50,30 @@ func _ready() -> void:
 		tabs.add_child(b)
 	var sp := Control.new(); sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tabs.add_child(sp)
-	tabs.add_child(UIStyle.wlabel(tr("NB_CLOSE_HINT"), 13, Color(0.4, 0.38, 0.34)))
+	# a real, visible close button (Tab / Esc still work)
+	var close_btn := Button.new()
+	close_btn.name = "close_btn"
+	close_btn.text = "✕  " + tr("NB_CLOSE") + "  (" + Settings.key_name("notebook") + " / Esc)"
+	close_btn.add_theme_font_override("font", UIStyle.font(true))
+	close_btn.add_theme_font_size_override("font_size", 18)
+	var cb := StyleBoxFlat.new()
+	cb.bg_color = Color(0.2, 0.18, 0.15, 0.12)
+	cb.border_color = Color(0.25, 0.22, 0.18, 0.7)
+	cb.set_border_width_all(2)
+	cb.set_corner_radius_all(4)
+	cb.content_margin_left = 10; cb.content_margin_right = 10
+	cb.content_margin_top = 8; cb.content_margin_bottom = 8
+	var cbh := cb.duplicate()
+	cbh.bg_color = Color(0.55, 0.12, 0.1, 0.18)
+	cbh.border_color = UIStyle.RED
+	close_btn.add_theme_stylebox_override("normal", cb)
+	close_btn.add_theme_stylebox_override("hover", cbh)
+	close_btn.add_theme_stylebox_override("pressed", cbh)
+	close_btn.add_theme_stylebox_override("focus", cbh)
+	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		close_btn.add_theme_color_override(c, UIStyle.INK if c == "font_color" else UIStyle.RED)
+	close_btn.pressed.connect(close)
+	tabs.add_child(close_btn)
 	var vs := VSeparator.new()
 	hb.add_child(vs)
 	scroll = ScrollContainer.new()
@@ -79,6 +104,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		else: close()
 		get_viewport().set_input_as_handled()
 
+var _book_size := Vector2(1180, 820)
+
+## Wrapping labels can briefly report a huge height while a page is being built, and a
+## Container never shrinks back on its own - which pushed the bottom of the notebook
+## (and its close button) off the screen. Keep it at the size chosen in open().
+func _process(_d: float) -> void:
+	if book.visible and book.size != _book_size:
+		book.size = _book_size
+
 func open(p := "") -> void:
 	if is_open:
 		return
@@ -92,6 +126,7 @@ func open(p := "") -> void:
 	book.visible = true
 	var vp := get_viewport().get_visible_rect().size
 	var s := Vector2(min(1180, vp.x - 80), min(820, vp.y - 80))
+	_book_size = s
 	book.size = s
 	book.pivot_offset = s / 2
 	book.position = Vector2((vp.x - s.x) / 2, vp.y + 40)

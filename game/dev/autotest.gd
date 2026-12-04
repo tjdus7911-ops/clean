@@ -93,6 +93,23 @@ func _ready() -> void:
 			await key(KEY_H)
 			await wait(0.2)
 			check("guide closes with H", not g.is_open())
+			var nb = get_tree().get_first_node_in_group("notebook")
+			await key(KEY_TAB)
+			await wait(0.6)
+			await shot("u_notebook_close_btn")
+			check("notebook opens", nb.is_open)
+			var vr := get_viewport().get_visible_rect()
+			L("book rect %s min %s vp %s tabs min %s page min %s" % [nb.book.get_global_rect(), nb.book.get_combined_minimum_size(), vr, nb.tabs.get_combined_minimum_size(), nb.scroll.get_combined_minimum_size()])
+			check("notebook fully on screen", vr.encloses(nb.book.get_global_rect()), str(nb.book.get_global_rect()))
+			var btn: Button = nb.find_child("close_btn", true, false)
+			await click_at(btn.get_global_rect().get_center())
+			await wait(0.4)
+			check("notebook closes with its close button", not nb.is_open)
+			await key(KEY_TAB)
+			await wait(0.6)
+			await click_at(Vector2(30, 540))
+			await wait(0.4)
+			check("notebook closes by clicking outside", not nb.is_open)
 		"tour":
 			_fresh("ch1")
 			await run_tour()
@@ -168,6 +185,17 @@ func mouse_button(btn: int, pressed: bool) -> void:
 	e.button_index = btn; e.pressed = pressed
 	Input.parse_input_event(e)
 	await frames(1)
+
+func click_at(pos: Vector2) -> void:
+	var vp := get_viewport()
+	var sp: Vector2 = vp.get_screen_transform() * vp.get_canvas_transform().affine_inverse() * pos if false else pos
+	for pressed in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = pressed
+		e.position = sp; e.global_position = sp
+		Input.parse_input_event(e)
+		await frames(2)
 
 func mouse_move(rel: Vector2) -> void:
 	var e := InputEventMouseMotion.new()

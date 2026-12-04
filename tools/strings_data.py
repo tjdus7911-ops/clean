@@ -170,7 +170,7 @@ for k, ko, en, ja in [("TOOL_RAG", "걸레", "Rag", "雑巾"), ("TOOL_MOP", "밀
 
 # ---------------------------------------------------------------- notebook
 for k, ko, en, ja in [("NB_BRAND", "새벽환경 / 내부 열람용", "SAEBYEOK ENVIRONMENT / INTERNAL", "セビョク環境 / 社内閲覧用"),
-    ("NB_TITLE", "현장 작업수첩", "Field Notebook", "現場作業手帳"), ("NB_CLOSE_HINT", "Tab / Esc 닫기", "Tab / Esc to close", "Tab / Esc で閉じる"),
+    ("NB_TITLE", "현장 작업수첩", "Field Notebook", "現場作業手帳"), ("NB_CLOSE", "수첩 닫기", "Close", "手帳を閉じる"), ("NB_CLOSE_HINT", "Tab / Esc 닫기", "Tab / Esc to close", "Tab / Esc で閉じる"),
     ("NB_TAB_REQUEST", "오늘의 의뢰", "Today's job", "本日の依頼"), ("NB_TAB_CHECKLIST", "업무 체크리스트", "Checklist", "業務チェックリスト"),
     ("NB_TAB_EVIDENCE", "현장 증거", "Evidence", "現場の証拠"), ("NB_TAB_MANUAL", "비정상 현상 매뉴얼", "Anomaly manual", "異常現象マニュアル"),
     ("NB_TAB_JUDGEMENT", "현장 판단", "Judgement", "現場判断"), ("NB_TAB_PERSONAL", "개인 기록", "Personal notes", "個人記録"),

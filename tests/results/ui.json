@@ -16,7 +16,7 @@
       "ok": true
     },
     {
-      "detail": "@Node3D@192:<Node3D#600506895267>",
+      "detail": "@Node3D@191:<Node3D#600724999080>",
       "name": "guide follows tool",
       "ok": true
     },
@@ -24,24 +24,50 @@
       "detail": "",
       "name": "guide closes with H",
       "ok": true
+    },
+    {
+      "detail": "",
+      "name": "notebook opens",
+      "ok": true
+    },
+    {
+      "detail": "[P: (365.7389, 136.2008), S: (1180, 820)]",
+      "name": "notebook fully on screen",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "notebook closes with its close button",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "notebook closes by clicking outside",
+      "ok": true
     }
   ],
   "log": [
-    "[  66.4] screenshot u_office_start",
-    "[  66.4] PASS kang seated",
-    "[  76.7] screenshot u_kang_seated",
-    "[  78.0]   interact focus='[E] 대표와 대화' hit=@StaticBody3D@94/office at (1.802251, 1.139083, -6.389999) (player (1.80001, 0.000065, -5.169059))",
-    "[ 102.9] screenshot u_kang_talk_subtitle",
-    "[ 102.9] PASS kang talks seated",
-    "[ 162.5] screenshot u_guide_empty",
-    "[ 162.5] PASS guide opens with H",
-    "[ 185.1] screenshot u_guide_rag",
-    "[ 185.1] PASS guide follows tool  @Node3D@192:<Node3D#600506895267>",
-    "[ 188.5] PASS guide closes with H",
-    "[ 188.5] RESULT 5 / 5 checks passed"
+    "[  73.6] screenshot u_office_start",
+    "[  73.6] PASS kang seated",
+    "[  85.5] screenshot u_kang_seated",
+    "[  86.9]   interact focus='[E] 대표와 대화' hit=@StaticBody3D@93/office at (1.802251, 1.139083, -6.389999) (player (1.80001, 0.000065, -5.169059))",
+    "[ 113.6] screenshot u_kang_talk_subtitle",
+    "[ 113.6] PASS kang talks seated",
+    "[ 177.5] screenshot u_guide_empty",
+    "[ 177.5] PASS guide opens with H",
+    "[ 202.8] screenshot u_guide_rag",
+    "[ 202.8] PASS guide follows tool  @Node3D@191:<Node3D#600724999080>",
+    "[ 206.8] PASS guide closes with H",
+    "[ 222.8] screenshot u_notebook_close_btn",
+    "[ 222.8] PASS notebook opens",
+    "[ 222.8] book rect [P: (365.7389, 136.2008), S: (1180, 820)] min (1180, 820) vp [P: (0, 0), S: (1920, 1080)] tabs min (219, 409) page min (143, 0)",
+    "[ 222.8] PASS notebook fully on screen  [P: (365.7389, 136.2008), S: (1180, 820)]",
+    "[ 229.8] PASS notebook closes with its close button",
+    "[ 248.1] PASS notebook closes by clicking outside",
+    "[ 248.1] RESULT 9 / 9 checks passed"
   ],
-  "passed": 5,
+  "passed": 9,
   "scenario": "ui",
-  "seconds": 188.522,
-  "total": 5
+  "seconds": 248.055,
+  "total": 9
 }
